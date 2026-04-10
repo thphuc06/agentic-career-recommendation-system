@@ -1,0 +1,41 @@
+resources:
+  - provider: huggingface
+    resource_type: dataset
+    id: "Pradeep016/career-guidance-qa-dataset"
+    purpose: "FAQ and explainer seed content"
+    metadata_only: true
+  - provider: huggingface
+    resource_type: dataset
+    id: "gpriday/job-titles"
+    purpose: "Title alias bootstrap"
+    metadata_only: true
+  - provider: huggingface
+    resource_type: dataset
+    id: "jingjietan/essays-big5"
+    purpose: "POC text-scoring benchmark"
+    metadata_only: true
+  - provider: huggingface
+    resource_type: dataset
+    id: "jingjietan/pandora-big5"
+    purpose: "Stress test benchmark for later model lane"
+    metadata_only: true
+  - provider: huggingface
+    resource_type: model
+    id: "intfloat/multilingual-e5-base"
+    purpose: "Optional retrieval embedding baseline"
+    metadata_only: true
+  - provider: huggingface
+    resource_type: model
+    id: "vinai/phobert-base"
+    purpose: "Optional Vietnamese NLP support"
+    metadata_only: true
+  - provider: kaggle
+    resource_type: dataset
+    id: "tunguz/big-five-personality-test"
+    purpose: "Scoring validation and percentile experiments"
+    metadata_only: true
+  - provider: kaggle
+    resource_type: dataset
+    id: "edersoncorbari/ipip-neo-big-five-personality-120-item-original"
+    purpose: "Facet-aware Big Five validation"
+    metadata_only: true

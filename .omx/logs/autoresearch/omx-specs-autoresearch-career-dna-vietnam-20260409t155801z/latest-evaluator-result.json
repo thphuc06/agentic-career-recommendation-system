@@ -1,0 +1,8 @@
+{
+  "command": "powershell -NoProfile -File .omx/specs/autoresearch-career-dna-vietnam/eval.ps1",
+  "ran_at": "2026-04-09T15:58:01.720Z",
+  "status": "error",
+  "exit_code": 4294770688,
+  "stdout": "Windows PowerShell\r\nCopyright (C) Microsoft Corporation. All rights reserved.\r\n\r\nInstall the latest PowerShell for new features and improvements! https://aka.ms/PSWindows",
+  "stderr": "The argument '.omx/specs/autoresearch-career-dna-vietnam/eval.ps1' to the -File parameter does not exist. Provide the path to an existing '.ps1' file as an argument to the -File parameter."
+}

@@ -1,0 +1,12 @@
+{
+  "topic": "Career DNA Vietnam research mission",
+  "slug": "career-dna-vietnam",
+  "keepPolicy": "keep-everything-important",
+  "launchReady": true,
+  "blockedReasons": [],
+  "evaluatorCommand": "powershell -NoProfile -Command \"$report='.omx\\\\specs\\\\autoresearch-career-dna-vietnam\\\\outputs\\\\final-report.md'; if (!(Test-Path $report)) { Write-Error 'Missing final report: .omx\\\\specs\\\\autoresearch-career-dna-vietnam\\\\outputs\\\\final-report.md'; exit 1 }; $text=Get-Content -Raw $report; $required=@('Psychometric Assessment Feasibility','Career Matching Formula','Vietnam Occupation Taxonomy / Crosswalk','Market Evidence Strategy','CV Parsing Strategy','Vietnamese NLP Stack','Spring-Agent Tool Boundaries','Deterministic vs Agentic Boundary','Production-ready vs Research-only','Recommendations','Open Risks','Sources'); $missing=$required | Where-Object { $text -notmatch [regex]::Escape($_) }; if ($missing.Count -gt 0) { Write-Error ('Missing required sections: ' + ($missing -join ', ')); exit 1 }; if ($text -match 'free-form LLM psychometric scoring as MVP truth') { Write-Error 'Invalid conclusion: free-form LLM psychometric scoring promoted to MVP truth'; exit 1 }; if ($text -match 'CV parsing is required in launch MVP') { Write-Error 'Invalid conclusion: CV parsing was promoted back into launch MVP'; exit 1 }; Write-Output 'PASS: Career DNA Vietnam autoresearch report includes required sections and respects locked MVP boundaries.'\"",
+  "draftPath": ".omx/specs/deep-interview-autoresearch-career-dna-vietnam.md",
+  "missionPath": ".omx/specs/autoresearch-career-dna-vietnam/mission.md",
+  "sandboxPath": ".omx/specs/autoresearch-career-dna-vietnam/sandbox.md",
+  "transcriptPath": ".omx/interviews/autoresearch-career-dna-vietnam-20260409T154232Z.md"
+}

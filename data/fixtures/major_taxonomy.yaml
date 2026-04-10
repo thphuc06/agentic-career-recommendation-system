@@ -1,0 +1,29 @@
+majors:
+  - major_id: engineering_technology
+    cluster_name: "Kỹ thuật và Công nghệ"
+    aliases: ["Engineering", "CNTT", "Công nghệ"]
+    interest_profile: {R: 0.75, I: 0.85, A: 0.35, S: 0.25, E: 0.4, C: 0.55}
+    work_style_profile: {O: 0.65, C_big5: 0.75, E_big5: 0.35, A_big5: 0.45, N: 0.35}
+    eq_profile: {self_awareness: 0.6, empathy: 0.45, regulation: 0.7, conflict_handling: 0.55}
+    related_role_families: ["software-engineering", "data", "automation"]
+  - major_id: business_management
+    cluster_name: "Kinh doanh và Quản lý"
+    aliases: ["Business", "Management", "Marketing"]
+    interest_profile: {R: 0.25, I: 0.45, A: 0.45, S: 0.6, E: 0.85, C: 0.65}
+    work_style_profile: {O: 0.55, C_big5: 0.7, E_big5: 0.8, A_big5: 0.6, N: 0.35}
+    eq_profile: {self_awareness: 0.65, empathy: 0.6, regulation: 0.6, conflict_handling: 0.7}
+    related_role_families: ["sales", "marketing", "operations"]
+  - major_id: social_education
+    cluster_name: "Khoa học Xã hội và Giáo dục"
+    aliases: ["Social Sciences", "Education", "Psychology"]
+    interest_profile: {R: 0.2, I: 0.55, A: 0.55, S: 0.9, E: 0.45, C: 0.5}
+    work_style_profile: {O: 0.6, C_big5: 0.55, E_big5: 0.55, A_big5: 0.85, N: 0.4}
+    eq_profile: {self_awareness: 0.7, empathy: 0.85, regulation: 0.6, conflict_handling: 0.75}
+    related_role_families: ["teaching", "counseling", "community-services"]
+  - major_id: creative_media
+    cluster_name: "Sáng tạo, Truyền thông và Thiết kế"
+    aliases: ["Media", "Design", "Creative"]
+    interest_profile: {R: 0.25, I: 0.45, A: 0.9, S: 0.45, E: 0.55, C: 0.35}
+    work_style_profile: {O: 0.85, C_big5: 0.45, E_big5: 0.55, A_big5: 0.55, N: 0.45}
+    eq_profile: {self_awareness: 0.65, empathy: 0.55, regulation: 0.5, conflict_handling: 0.55}
+    related_role_families: ["design", "content", "media-production"]

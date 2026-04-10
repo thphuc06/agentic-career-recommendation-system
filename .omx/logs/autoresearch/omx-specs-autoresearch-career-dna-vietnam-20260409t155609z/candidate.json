@@ -1,0 +1,10 @@
+{
+  "status": "noop",
+  "candidate_commit": null,
+  "base_commit": "358f791",
+  "description": "not-yet-written",
+  "notes": [
+    "candidate artifact will be overwritten by the launched session"
+  ],
+  "created_at": "2026-04-09T15:56:09.927Z"
+}

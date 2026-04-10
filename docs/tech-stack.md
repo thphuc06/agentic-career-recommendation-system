@@ -5,13 +5,13 @@
 Recommended stack:
 
 - Core backend: Java 21 + Spring Boot 3.5.x
-- Assessment and scoring engine: deterministic scoring service inside Spring Boot
-- AI/agent runtime: Python 3.12+ + Strands Agents SDK
+- Assessment and scoring engine: deterministic baseline scoring inside Spring Boot plus a bounded model-scoring lane
+- AI/agent runtime: Python 3.12+ + Strands Agents SDK, when model scoring and recommendation synthesis justify a separate runtime in MVP
 - Cloud: AWS-native
 - Primary hosting: Amazon ECS on AWS Fargate for Spring Boot; Amazon Bedrock AgentCore Runtime for the Python agent runtime, with ECS Fargate as an operational fallback if AgentCore adoption is deferred
 - Model access: Amazon Bedrock
 - Primary relational store: Amazon Aurora PostgreSQL
-- Knowledge / evidence layer: Amazon S3 + Amazon Bedrock Knowledge Bases backed by Aurora PostgreSQL vector storage
+- Knowledge / evidence layer: curated evidence in Amazon S3, with metadata-first retrieval and a future path to managed or semantic retrieval if needed
 - Optional conversational memory: Amazon DynamoDB for chat/session memory only, not for canonical profile truth
 - Auth: Amazon Cognito
 - Async coordination: Amazon SQS + Amazon EventBridge
@@ -21,19 +21,27 @@ Recommended stack:
 
 This stack keeps the business system stable in Java while letting the AI workflow evolve quickly in Python.
 
+Planning note:
+- the current stack recommendation below remains a strong option, not an immutable final decision
+- after the updated MVP clarification, the launch wedge is `grade-12 major-selection B2C`
+- for this wedge, `CV parsing` is out of launch MVP
+- the runtime split should be driven by whether `bounded model scoring + recommendation synthesis` are the real moving parts of MVP
+- the model-scoring path should be labeled `POC-production`, not psychometric-grade production
+
 See also: [Agentic Pattern Adoption Review](./agentic-pattern-adoption.md)
 
 ## Recommended Architecture Pattern
 
 - Spring Boot owns user, assessment, recommendation, audit, and admin truth.
-- Python Strands owns complex orchestration, specialist-agent collaboration, and advisory synthesis.
+- Python Strands should own bounded model scoring and recommendation synthesis only when those lanes justify a separate runtime.
 - The agent runtime should access the domain layer through a constrained tool surface, not direct database ownership.
 - Recommendation generation should be asynchronous by default.
 - The main user-facing agent workflow should use deterministic graph orchestration, not free-form swarms.
+- A Spring-first orchestration baseline remains valid for MVP if model scoring and synthesis are not yet the main iteration bottleneck.
 
 ## Assessment and Matching Boundary
 
-- Psychometric and career-interest scoring for the MVP should be deterministic and versioned, not inferred ad hoc by an agent.
+- The MVP should use a `dual-track scoring boundary`, not a deterministic-only doctrine.
 - The assessment engine should use fixed item banks:
   - Holland / RIASEC: O*NET Interest Profiler 30-item or 60-item form
   - Big Five: IPIP-derived 20-item or 50-item form
@@ -43,13 +51,15 @@ See also: [Agentic Pattern Adoption Review](./agentic-pattern-adoption.md)
   - scoring keys and reverse-key rules
   - normalized score calculation
   - assessment versioning and audit metadata
-- The agent layer should consume a scored `assessment_snapshot`, not raw free-form chat, as the primary psychometric input.
-- Initial occupation matching should be mostly deterministic:
-  - `interest_fit` from RIASEC profile vs occupation profile
-  - `work_style_fit` from Big Five and EQ-style proxies vs occupation work styles
-  - `skill_fit` from CV and skill inventory vs role requirements
-  - `market_fit` from demand, salary, and location evidence
-- The agent should explain and personalize the recommendations after those fit signals are computed, not replace the scoring engine.
+- The deterministic baseline should always produce a `deterministic_assessment_snapshot`.
+- The bounded model-scoring lane should produce a separate `model_scoring_snapshot` from structured responses or bounded derived features.
+- Spring should compare both via `scoring_diff` and apply an explicit arbitration policy before the final recommendation output.
+- Initial matching should be `major-first`, not role-first:
+  - `interest_fit` from user profile vs major cluster profile
+  - `work_style_fit` from Big Five and EQ-style proxies
+  - `market_fit` from demand, salary, and location evidence mapped through a major-to-role crosswalk
+- The agent should explain and personalize the recommendations after these fit signals are computed; it should not become an unconstrained psychometric truth source.
+- `IQ / logical reasoning` should remain an optional side signal only, not a primary fit driver.
 
 ## Capability-to-Component Map
 
@@ -58,13 +68,13 @@ See also: [Agentic Pattern Adoption Review](./agentic-pattern-adoption.md)
 | User authentication | Amazon Cognito | Native AWS identity, OAuth/OIDC support, lower auth burden |
 | Web application hosting | AWS Amplify Hosting with Next.js | Fast web delivery, easy CI/CD, suitable for B2C launch |
 | Domain backend | Spring Boot on ECS Fargate | Matches your Java requirement and supports mature domain/API patterns |
-| Assessment scoring | Deterministic Spring service + versioned item bank tables | Keeps psychometric scoring auditable, explainable, and independent of model drift |
-| AI orchestration | Strands Agents SDK in Python | Better fit for specialist-agent orchestration than embedding everything in Spring |
+| Assessment scoring | Deterministic Spring baseline + bounded model-scoring comparison | Supports POC-production model scoring while keeping an audit baseline and fallback path |
+| AI orchestration | Spring-first orchestration baseline, with optional Python Strands runtime for model scoring + synthesis | Final runtime split should follow where iteration pressure actually appears, not stack preference alone |
 | LLM access | Amazon Bedrock | AWS-native model access and governance |
 | Tool access for agents | AgentCore Gateway or internal MCP-compatible wrapper | Safe, controlled access from agent runtime to domain actions |
 | Transactional storage | Aurora PostgreSQL | Strong fit for relational user/profile/recommendation data |
 | Knowledge artifacts | Amazon S3 | Cheap, durable storage for resumes, reports, and source artifacts |
-| RAG layer | Bedrock Knowledge Bases with Aurora PostgreSQL vector store | Keeps retrieval grounded and AWS-native |
+| RAG layer | Metadata-first curated retrieval with an abstraction that can later add semantic search or managed RAG | Better fit for an evidence-support layer that should stay simpler than the scoring and major-fit core |
 | Session memory | DynamoDB only if conversational memory is needed | Useful for chat continuity without polluting canonical recommendation data |
 | Async job handling | SQS + EventBridge | Reliable decoupling for recommendation jobs and refresh workflows |
 | Telemetry | CloudWatch + AgentCore Observability | Operational + agent-specific visibility |
@@ -84,7 +94,7 @@ See also: [Agentic Pattern Adoption Review](./agentic-pattern-adoption.md)
 | LLM and policies | Amazon Bedrock + Guardrails | Centralized model access and safety controls | https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html, https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html | Route cheap tasks to smaller models and deeper reasoning to stronger models | Provider and model availability vary by region |
 | Transactional data | Amazon Aurora PostgreSQL | Strong relational store with PostgreSQL compatibility | https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Managing.html | Use Flyway migrations and strict schema boundaries | Aurora can be overkill if traffic stays tiny for long |
 | Assessment content and scores | Aurora PostgreSQL tables owned by Spring Boot | Best place for item banks, responses, scoring versions, and assessment snapshots | https://docs.spring.io/spring-boot/docs/current/reference/, https://docs.spring.io/spring-data/jpa/reference/ | Store assessment definitions, reverse-key metadata, score normalization rules, and output snapshots as first-class entities | Requires discipline to version scoring rules and translations |
-| Knowledge base | Amazon Bedrock Knowledge Bases + Aurora PostgreSQL vector store | Managed RAG workflow and AWS-native vector-store path | https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html, https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.quickcreatekb.html | Keep curated evidence dated and separately governed from user truth | Retrieval quality depends on content curation, chunking, and refresh discipline |
+| Knowledge base backend option | Amazon Bedrock Knowledge Bases + Aurora PostgreSQL vector store | Managed backend option for the retrieval adapter if metadata-first retrieval proves insufficient or AWS-managed RAG is preferred | https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html, https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.quickcreatekb.html | Keep curated evidence dated and separately governed from user truth | Retrieval quality depends on content curation, chunking, and refresh discipline |
 | Object storage | Amazon S3 | Durable artifact and content storage | https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html | Use separate buckets/prefixes for uploads, reports, and market-ingestion artifacts | Needs tight lifecycle, encryption, and access policies |
 | Conversational memory | DynamoDB (optional) | Good fit for lightweight session memory and check-in state without overloading relational entities | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html | Keep it limited to chat/session continuity and cache-like state | Easy to let ephemeral memory leak into canonical profile truth if boundaries are weak |
 | Async jobs | Amazon SQS + Amazon EventBridge | Reliable decoupling and scheduled refreshes | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html, https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html | Use DLQs and idempotent consumers | Event choreography can become opaque without tracing |
@@ -123,28 +133,33 @@ See also: [Agentic Pattern Adoption Review](./agentic-pattern-adoption.md)
 - DynamoDB SDK usage only if chat/session memory is enabled
 - `fastapi` and `uvicorn` only if you run the agent on ECS/Fargate rather than AgentCore direct runtime
 
+Recommended runtime scope if enabled:
+- bounded model scoring
+- market evidence synthesis
+- roadmap generation
+- QA/safety checks
+
 ## Agent Architecture Recommendation
 
-Use one supervisor plus specialist agents.
+Use one orchestrator plus a smaller MVP agent set than the broader later-phase topology.
 
 Recommended graph:
 
 1. `supervisor_router`
-2. `assessment_interpreter`
-3. `career_matcher`
-4. `market_intelligence`
-5. `learning_path_planner`
-6. `resume_coach` when CV input exists
-7. `response_qa_safety`
+2. `model_scoring`
+3. `market_intelligence`
+4. `learning_path_planner`
+5. `response_qa_safety`
 
 Recommended tool surface:
 
 - `get_user_profile`
 - `get_assessment_definition`
 - `get_assessment_snapshot`
-- `get_resume_summary`
+- `get_model_scoring_snapshot`
+- `get_major_fit_candidates`
 - `search_market_evidence`
-- `get_role_taxonomy`
+- `get_major_taxonomy`
 - `save_recommendation_package`
 - `schedule_followup_checkin`
 
@@ -153,8 +168,13 @@ Recommendation:
 - The supervisor should not invent data access paths.
 - The supervisor should call approved tools and specialist agents only.
 - The QA/safety stage should be mandatory before saving the final report.
+- The deterministic baseline, model-scoring snapshot, and arbitration verdict should all remain inspectable and versioned.
 
 ## CV Ingestion Strategy
+
+- Launch-MVP note:
+  - CV parsing is currently out of the grade-12 major-selection launch wedge
+  - this section is later-phase reference material, not a launch requirement
 
 - The platform should not assume Textract is required for every uploaded CV.
 - Preferred extraction order for the MVP:
@@ -185,15 +205,20 @@ Recommendation:
   - bootstrapping role-taxonomy aliases or FAQ content
   - offline evaluation and baseline experiments
   - optional Vietnamese NLP support such as embeddings, NER, or sentiment
-- Public text-to-personality models should not be treated as the authoritative psychometric engine.
+- Public text-to-personality models should not be treated as production-best-practice psychometric truth by default.
+- A bounded model-scoring lane may still be allowed in MVP as `POC-production` if:
+  - it is compared against a deterministic baseline
+  - arbitration is explicit
+  - disagreement is logged
+  - the docs label it as pre-evaluation maturity
 - Synthetic career-mapping datasets may help demos or tests, but they should not define production recommendation weights.
-- For the current architecture, local embedding models are optional if Bedrock Knowledge Bases remain the primary retrieval layer.
+- For the current architecture, local embedding models are optional if Bedrock Knowledge Bases are chosen as the backend behind the retrieval adapter.
 - The detailed per-resource assessment lives in [ai-resource-evaluation.md](./ai-resource-evaluation.md).
 - The concrete per-agent tool mapping lives in [subagent-tools-spec.md](./subagent-tools-spec.md).
 ## Integration Notes
 
 - The Spring backend should own IDs, workflow states, and final stored recommendation packages.
-- The Spring backend should also own item banks, assessment sessions, scoring versions, and normalized score snapshots.
+- The Spring backend should also own item banks, assessment sessions, scoring versions, normalized baseline snapshots, arbitration verdicts, and score-diff artifacts.
 - The agent runtime should fetch only the context it needs for a job.
 - Market evidence should be chunked, versioned, and date-stamped before retrieval.
 - Recommendation records should store:
@@ -207,6 +232,11 @@ Recommendation:
   - locale/translation version
   - scoring method version
   - confidence or completeness markers when the assessment is partial
+- Model-scoring records should store:
+  - model version and lineage
+  - confidence per dimension
+  - disagreement markers vs deterministic baseline
+  - POC-production maturity label
 - Use asynchronous job IDs so the frontend can poll or subscribe to recommendation status.
 
 ## Cost and Lock-In Notes
@@ -219,7 +249,7 @@ Recommendation:
 ## Implementation Notes
 
 - Start with web-first, not mobile-first.
-- Start with graduates and early-career switchers, not every segment.
+- Start with grade-12 students choosing majors, not every segment.
 - Start with curated evidence rather than broad uncontrolled crawling.
 - Keep the first release to one Spring bounded context and one agent bounded context.
 - Build the recommendation pipeline so it can degrade gracefully:

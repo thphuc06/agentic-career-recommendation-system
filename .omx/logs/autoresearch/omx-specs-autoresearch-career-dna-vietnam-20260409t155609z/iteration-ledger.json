@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "run_id": "omx-specs-autoresearch-career-dna-vietnam-20260409t155609z",
+  "created_at": "2026-04-09T15:56:09.968Z",
+  "updated_at": "2026-04-09T15:56:10.277Z",
+  "entries": [
+    {
+      "iteration": 0,
+      "kind": "baseline",
+      "decision": "error",
+      "decision_reason": "baseline evaluator error",
+      "candidate_status": "baseline",
+      "base_commit": "358f791",
+      "candidate_commit": null,
+      "kept_commit": "358f791ae20a06c454e52f981a8a4b236ad38867",
+      "keep_policy": "score_improvement",
+      "evaluator": {
+        "command": "powershell -NoProfile -File .omx/specs/autoresearch-career-dna-vietnam/eval.ps1",
+        "ran_at": "2026-04-09T15:56:09.973Z",
+        "status": "error",
+        "exit_code": 4294770688,
+        "stdout": "Windows PowerShell\r\nCopyright (C) Microsoft Corporation. All rights reserved.\r\n\r\nInstall the latest PowerShell for new features and improvements! https://aka.ms/PSWindows",
+        "stderr": "The argument '.omx/specs/autoresearch-career-dna-vietnam/eval.ps1' to the -File parameter does not exist. Provide the path to an existing '.ps1' file as an argument to the -File parameter."
+      },
+      "created_at": "2026-04-09T15:56:10.276Z",
+      "notes": [
+        "baseline row is always recorded"
+      ],
+      "description": "initial baseline evaluation"
+    }
+  ]
+}

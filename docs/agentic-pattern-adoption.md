@@ -146,7 +146,7 @@ Expected result:
 
 Concrete adoption:
 
-- keep `assessment_snapshot`, `resume_summary`, `role_fit_candidate_list`, and `market_evidence_snapshot` as phase handoff artifacts
+- keep `deterministic_assessment_snapshot`, `model_scoring_snapshot`, `major_fit_candidate_list`, and `market_evidence_snapshot` as phase handoff artifacts
 
 #### Plan-Then-Execute Pattern
 
@@ -190,8 +190,9 @@ Expected result:
 
 What it means for your architecture:
 
-- launch with deterministic assessment, deterministic role fit, evidence-backed explanations, and basic roadmap generation
-- delay advanced text-to-personality, open-ended career coaching, and employer automation until later
+- launch with deterministic baseline assessment, major-fit, evidence-backed explanations, and basic roadmap generation
+- if model scoring is included, keep it bounded and explicitly labeled `POC-production`
+- delay open-ended psychometric scoring, heavy chat autonomy, and employer automation until later
 
 #### Initializer-Maintainer Dual Agent Architecture
 
@@ -306,7 +307,7 @@ Where it applies:
 - all AgentCore Gateway-exposed endpoints
 - `get_assessment_snapshot`
 - `get_resume_summary`
-- `get_role_fit_candidates`
+- `get_major_fit_candidates`
 - `search_market_evidence`
 
 Expected result:
@@ -760,8 +761,8 @@ Decision:
 | Component | Patterns that fit best | Why |
 | --- | --- | --- |
 | Supervisor Agent | Inversion of Control, Discrete Phase Separation, Structured Output Specification, Schema Validation Retry | Gives flexible orchestration with strict handoffs |
-| Assessment engine | Structured Output Specification, Progressive Complexity Escalation | Keeps scoring deterministic and rollout conservative |
-| Role-fit engine | LLM-Friendly API Design, Structured Output Specification, Action-Selector for constrained admin paths | Makes deterministic ranking easier to expose and audit |
+| Assessment engine | Structured Output Specification, Progressive Complexity Escalation | Keeps deterministic baseline scoring stable while allowing bounded model-scoring comparison |
+| Major-fit engine | LLM-Friendly API Design, Structured Output Specification, Action-Selector for constrained admin paths | Makes major-first ranking easier to expose and audit |
 | Resume extraction pipeline | Dual-Use Tool Design, Agent SDK for Programmatic Control, Code-Over-API selectively, Filesystem-Based Agent State | Supports a clean extraction workflow with resumability |
 | Market Agent / RAG | Workflow Evals with Mocked Tools, LLM Observability, Context-Minimization, Structured Output Specification | Needed for cited, debuggable, low-risk evidence retrieval |
 | Policy and QA Agent | CriticGPT-style critique, Human-in-the-Loop Approval Framework, Schema Validation Retry | Makes QA a real gate instead of a soft suggestion |
@@ -804,9 +805,9 @@ Decision:
 
 ## Final Verdict
 
-Your current architecture is already aligned with the direction of the library, especially in these three ways:
+Your current architecture direction is already aligned with the library in several ways, especially if you keep the new dual-track scoring lane bounded and explicitly evaluated:
 
-- you are separating deterministic truth from agent interpretation
+- you are separating baseline truth, model scoring, and agent interpretation into explicit layers
 - you are using specialist roles rather than a single giant assistant
 - you already have a QA and evidence gate in the design
 

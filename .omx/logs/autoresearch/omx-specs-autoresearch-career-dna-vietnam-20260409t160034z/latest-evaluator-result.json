@@ -1,0 +1,10 @@
+{
+  "command": "node -e \"const fs=require('fs');const report='.omx/specs/autoresearch-career-dna-vietnam/outputs/final-report.md';const required=['Psychometric Assessment Feasibility','Career Matching Formula','Vietnam Occupation Taxonomy / Crosswalk','Market Evidence Strategy','CV Parsing Strategy','Vietnamese NLP Stack','Spring-Agent Tool Boundaries','Deterministic vs Agentic Boundary','Production-ready vs Research-only','Recommendations','Open Risks','Sources'];if(!fs.existsSync(report)){console.log(JSON.stringify({pass:false,score:0,reason:'missing final report',report}));process.exit(0)}const text=fs.readFileSync(report,'utf8');const missing=required.filter(s=>!text.includes(s));if(text.includes('free-form LLM psychometric scoring as MVP truth')){console.log(JSON.stringify({pass:false,score:0.1,reason:'invalid conclusion: free-form psychometric scoring promoted to MVP truth'}));process.exit(0)}if(text.includes('CV parsing is required in launch MVP')){console.log(JSON.stringify({pass:false,score:0.1,reason:'invalid conclusion: CV parsing promoted back into launch MVP'}));process.exit(0)}const score=Number(((required.length-missing.length)/required.length).toFixed(4));console.log(JSON.stringify(missing.length?{pass:false,score,missing}:{pass:true,score:1,missing:[]}));",
+  "ran_at": "2026-04-09T16:00:34.698Z",
+  "status": "fail",
+  "pass": false,
+  "score": 0,
+  "exit_code": 0,
+  "stdout": "{\"pass\":false,\"score\":0,\"reason\":\"missing final report\",\"report\":\".omx/specs/autoresearch-career-dna-vietnam/outputs/final-report.md\"}",
+  "stderr": ""
+}

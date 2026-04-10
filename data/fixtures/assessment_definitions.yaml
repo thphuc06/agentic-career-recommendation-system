@@ -1,0 +1,74 @@
+assessments:
+  - assessment_id: riasec
+    version: "2026.04-poc"
+    locale: vi-VN
+    scoring_version: "det-v1"
+    dimensions: [R, I, A, S, E, C]
+    answer_options:
+      - {value: 1, label: "Rất không thích"}
+      - {value: 2, label: "Không thích"}
+      - {value: 3, label: "Trung lập"}
+      - {value: 4, label: "Thích"}
+      - {value: 5, label: "Rất thích"}
+    items:
+      - {id: "RIASEC_R_1", dimension: R, prompt: "Tôi thích lắp ráp hoặc sửa các đồ vật, thiết bị."}
+      - {id: "RIASEC_R_2", dimension: R, prompt: "Tôi thích học qua làm thực tế, trải nghiệm trực tiếp."}
+      - {id: "RIASEC_I_1", dimension: I, prompt: "Tôi thích phân tích nguyên nhân của một vấn đề."}
+      - {id: "RIASEC_I_2", dimension: I, prompt: "Tôi thích tìm hiểu kiến thức mới một cách có hệ thống."}
+      - {id: "RIASEC_A_1", dimension: A, prompt: "Tôi thích tạo ra ý tưởng mới hoặc sản phẩm sáng tạo."}
+      - {id: "RIASEC_A_2", dimension: A, prompt: "Tôi thích thể hiện bản thân qua viết, thiết kế hoặc nghệ thuật."}
+      - {id: "RIASEC_S_1", dimension: S, prompt: "Tôi thích hỗ trợ và hướng dẫn người khác."}
+      - {id: "RIASEC_S_2", dimension: S, prompt: "Tôi cảm thấy có động lực khi làm việc với con người."}
+      - {id: "RIASEC_E_1", dimension: E, prompt: "Tôi thích thuyết phục, dẫn dắt hoặc khởi xướng hoạt động."}
+      - {id: "RIASEC_E_2", dimension: E, prompt: "Tôi thấy hứng thú với việc tổ chức, điều phối, tạo ảnh hưởng."}
+      - {id: "RIASEC_C_1", dimension: C, prompt: "Tôi thích làm việc có quy trình và chi tiết rõ ràng."}
+      - {id: "RIASEC_C_2", dimension: C, prompt: "Tôi cảm thấy thoải mái khi sắp xếp, kiểm tra, quản lý thông tin."}
+  - assessment_id: big_five
+    version: "2026.04-poc"
+    locale: vi-VN
+    scoring_version: "det-v1"
+    dimensions: [O, C_big5, E_big5, A_big5, N]
+    answer_options:
+      - {value: 1, label: "Hoàn toàn không đúng"}
+      - {value: 2, label: "Không đúng"}
+      - {value: 3, label: "Phân vân"}
+      - {value: 4, label: "Đúng"}
+      - {value: 5, label: "Rất đúng"}
+    items:
+      - {id: "BIG5_O_1", dimension: O, prompt: "Tôi tò mò với ý tưởng và lĩnh vực mới."}
+      - {id: "BIG5_O_2", dimension: O, prompt: "Tôi thường tránh những cách tiếp cận mới lạ.", reverse_scored: true}
+      - {id: "BIG5_C_1", dimension: C_big5, prompt: "Tôi có xu hướng lập kế hoạch trước khi làm."}
+      - {id: "BIG5_C_2", dimension: C_big5, prompt: "Tôi hay để công việc dồn vào phút cuối.", reverse_scored: true}
+      - {id: "BIG5_E_1", dimension: E_big5, prompt: "Tôi thấy tràn đầy năng lượng khi làm việc cùng người khác."}
+      - {id: "BIG5_E_2", dimension: E_big5, prompt: "Tôi thường ngại tham gia vào các hoạt động nhóm.", reverse_scored: true}
+      - {id: "BIG5_A_1", dimension: A_big5, prompt: "Tôi quan tâm đến cảm xúc và nhu cầu của người khác."}
+      - {id: "BIG5_A_2", dimension: A_big5, prompt: "Tôi hay phản ứng khá gay gắt khi bất đồng.", reverse_scored: true}
+      - {id: "BIG5_N_1", dimension: N, prompt: "Tôi dễ lo lắng khi đối mặt với thay đổi lớn."}
+      - {id: "BIG5_N_2", dimension: N, prompt: "Tôi thường giữ bình tĩnh rất tốt trước áp lực.", reverse_scored: true}
+  - assessment_id: eq_sjt
+    version: "2026.04-poc"
+    locale: vi-VN
+    scoring_version: "det-v1"
+    dimensions: [self_awareness, empathy, regulation, conflict_handling]
+    answer_options:
+      - {value: 1, label: "A"}
+      - {value: 2, label: "B"}
+      - {value: 3, label: "C"}
+      - {value: 4, label: "D"}
+    items:
+      - id: "EQ_1"
+        dimension: self_awareness
+        prompt: "Khi nhận điểm thấp hơn mong đợi, bạn sẽ làm gì đầu tiên?"
+        rubric_map: {"1": 0.2, "2": 1.0, "3": 0.6, "4": 0.4}
+      - id: "EQ_2"
+        dimension: empathy
+        prompt: "Bạn thấy một bạn cùng lớp đang lo lắng trước kỳ thi."
+        rubric_map: {"1": 0.4, "2": 1.0, "3": 0.6, "4": 0.2}
+      - id: "EQ_3"
+        dimension: regulation
+        prompt: "Kế hoạch học bị gián đoạn, bạn sẽ phản ứng thế nào?"
+        rubric_map: {"1": 0.2, "2": 0.4, "3": 1.0, "4": 0.6}
+      - id: "EQ_4"
+        dimension: conflict_handling
+        prompt: "Bạn bất đồng với cha mẹ về chọn ngành."
+        rubric_map: {"1": 0.2, "2": 1.0, "3": 0.6, "4": 0.4}

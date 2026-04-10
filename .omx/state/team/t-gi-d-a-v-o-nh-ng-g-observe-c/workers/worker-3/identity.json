@@ -1,0 +1,16 @@
+{
+  "name": "worker-3",
+  "index": 3,
+  "role": "executor",
+  "worker_cli": "codex",
+  "assigned_tasks": [
+    "3"
+  ],
+  "working_dir": "C:\\HCMUS\\OMX\\career-dna-vietnam-platform\\.omx\\team\\t-gi-d-a-v-o-nh-ng-g-observe-c\\worktrees\\worker-3",
+  "worktree_repo_root": "C:/HCMUS/OMX/career-dna-vietnam-platform",
+  "worktree_path": "C:\\HCMUS\\OMX\\career-dna-vietnam-platform\\.omx\\team\\t-gi-d-a-v-o-nh-ng-g-observe-c\\worktrees\\worker-3",
+  "worktree_detached": true,
+  "worktree_created": false,
+  "team_state_root": "C:\\HCMUS\\OMX\\career-dna-vietnam-platform\\.omx\\state",
+  "pid": 14528
+}

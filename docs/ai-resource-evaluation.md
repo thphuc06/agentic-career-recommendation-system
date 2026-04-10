@@ -17,8 +17,9 @@ Key conclusions:
   - bootstrapping a taxonomy or FAQ layer
   - offline evaluation and experiments
   - internal prototype baselines
-- Public text-to-personality models should not become the authoritative psychometric engine in the MVP.
-- Vietnamese NLP models are useful for retrieval, NER, sentiment, and chatbot understanding, but they should support the product rather than replace deterministic assessment scoring.
+- Public text-to-personality models should not become production-best-practice psychometric truth in the MVP.
+- A bounded model-scoring lane may still be allowed in MVP as `POC-production`, but only if it is compared against a deterministic baseline and labeled as pre-evaluation maturity.
+- Vietnamese NLP models are useful for retrieval, NER, sentiment, and chatbot understanding, but they should support the product rather than replace the deterministic baseline without governance.
 
 ## Decision Summary
 
@@ -32,10 +33,19 @@ Key conclusions:
 - `intfloat/multilingual-e5-base` for multilingual retrieval and semantic matching if local embeddings are used
 - `tunguz/big-five-personality-test` and `edersoncorbari/ipip-neo-big-five-personality-120-item-original` for scoring validation and offline experimentation
 
+### Recommended as `POC-production candidate` only
+
+- privately curated or proprietary scoring datasets, if they exist and can be evaluated against the deterministic baseline
+- bounded fine-tuned scoring models that emit typed outputs and confidence signals
+- `jingjietan/essays-big5` as a public English Big Five text-scoring benchmark for early proof-of-feasibility
+- `jingjietan/pandora-big5` as a public Big Five text benchmark when the team wants a larger social-text style corpus
+- `vladinc/bigfive-regression-model` as a public reference model for rapid POC baselines, not as mature truth
+
 ### Recommended for research, prototyping, or later phases only
 
 - `Fatima0923/Automated-Personality-Prediction` (PANDORA subset)
 - `jingjietan/kaggle-mbti`
+- `ZoeyShu/User_Profiles_MBTI`
 - `Minej/bert-base-personality`
 - `Arash-Alborz/personality-trait-predictor`
 - `batuhanmtl/job-skill-set`
@@ -67,8 +77,11 @@ Each resource is evaluated against the current project architecture:
 | --- | --- | --- | --- | --- | --- | --- |
 | `Fatima0923/Automated-Personality-Prediction` | HF dataset; English; train split about 16k rows; subset of PANDORA Big Five Reddit comments | Experimental free-text personality inference from open-ended answers or chat logs | Medium | A rough Big Five signal from text for offline experiments | Research only | Useful as an experiment baseline, but English Reddit style is a strong mismatch for Vietnamese career counseling and the product should not infer official scores from chat alone |
 | `jingjietan/kaggle-mbti` | HF dataset; 8.68k rows; Apache-2.0 on the HF repackaging; based on Kaggle MBTI forum posts | Experimental MBTI-from-text classifier, persona demos, offline analysis of MBTI wording | Medium | A 16-type or 4-axis baseline model for MBTI-style experiments | Research only | Useful for experiments and demos, but MBTI is not the core scoring engine, and forum English data will not transfer cleanly to Vietnamese users |
+| `jingjietan/essays-big5` | HF dataset; essay-based English text with Big Five labels; around 2.47k records on current HF card | Train or benchmark an early Big Five text scorer from essays | High for POC | A cleaner text-to-Big-Five benchmark than generic social text for proof-of-feasibility | `POC-production candidate` only | Useful to prove text-to-score feasibility, but still English, essay-style, and not Vietnamese school-major counseling language |
+| `jingjietan/pandora-big5` | HF dataset; PANDORA-style Big Five social text dataset on Hugging Face | Larger-scale Big Five text benchmark for research and weak supervision | Medium to high for POC | Better stress test for text-based trait inference than tiny bespoke datasets | `POC-production candidate` only | Bigger than essays datasets, but social-text style and domain mismatch remain strong |
 | `tunguz/big-five-personality-test` | Kaggle dataset; 1,015,342 questionnaire responses; license marked as Other on Kaggle | Validate survey scoring logic, test storage model, approximate percentile calculations | High | Better confidence in the mechanics of a Big Five scoring module | Use for scoring validation only | Strong utility for implementation and testing, but it is not Vietnamese normative data and should not be presented as a Vietnam population norm |
 | `edersoncorbari/ipip-neo-big-five-personality-120-item-original` | Kaggle dataset; IPIP-120; 619,150 cases; MIT license on Kaggle page | Reference for item structure, reverse scoring, facets, and longer-form Big Five experiments | High | Better item-bank design and a path to facet-level analytics | Use for item-bank reference and offline validation | Very relevant technically, but still a generic dataset rather than a Vietnamese norm source |
+| `ZoeyShu/User_Profiles_MBTI` | HF dataset; about 85k user profiles with MBTI labels from PersonalityCafe-style sources on the current HF card | Large-scale MBTI profile-text corpus for experiments or demos | Medium | A larger MBTI text benchmark than classic small forum sets | Research only | Large, but MBTI remains weaker as a scoring core and the social-profile domain is far from the target use case |
 | `nitinsen001/ai-and-career-personality-traits-ocean-mapping` | Kaggle dataset; AI/data careers mapped to OCEAN scores; CC0 on current Kaggle page | Seed a prototype OCEAN-to-career table for demos | Low to medium | Fast demo outputs for a narrow set of AI and data roles | Prototype only | Narrow career scope and likely curated or synthetic values; not trustworthy enough to drive production matching |
 | `adilshamim8/ai-based-career-recommendation-system` | Kaggle dataset; 200 records; recommendation scores between 0.85 and 0.95; license marked Other | Demo data, UI mocks, quick unit tests | Low | Simple example records for development and demos | Prototype only | Too small and too synthetic for any production recommendation model |
 | `batuhanmtl/job-skill-set` | HF dataset; 1,167 rows; English job descriptions and extracted skills; license delegated to original Kaggle source | Prototype skill extraction, prompt examples, skill taxonomy enrichment | Medium | Faster bootstrapping of skill-parsing prompts and examples | Use for prototype/reference | Good for prompt design and examples, but too small and too English-centric to be the main source of role requirements |
@@ -82,8 +95,9 @@ Each resource is evaluated against the current project architecture:
 
 | Resource | Verified source facts | Use in project | Feasibility | Expected result | Decision | Why / caveats |
 | --- | --- | --- | --- | --- | --- | --- |
-| `Minej/bert-base-personality` | HF model; MIT license; outputs five personality scores from English text | Experimental free-text Big Five baseline from essays or long-form answers | Medium | A quick baseline for text-based personality hints | Research only | Useful as an internal experiment, but it should not override deterministic questionnaire scoring or be treated as psychometric truth |
-| `Arash-Alborz/personality-trait-predictor` | HF model; MIT license; DistilBERT + LIWC + Random Forest; predicts low/medium/high; model card reports modest macro F1 | Experimental categorical Big Five hints from interview-like text | Medium | A coarse personality classifier for research on open-ended prompts | Research only | Interesting because it is interview-oriented, but quality is too modest for production scoring and it is still English-centric |
+| `Minej/bert-base-personality` | HF model; MIT license; outputs five personality scores from English text | Experimental free-text Big Five baseline from essays or long-form answers | Medium | A quick baseline for text-based personality hints | Research only | Useful as an internal experiment, but it should not override deterministic questionnaire scoring or be treated as mature psychometric truth |
+| `vladinc/bigfive-regression-model` | HF model; current card says it was trained on `jingjietan/essays-big5` essays | Quick regression baseline for Big Five from essay text | Medium | Fast proof-of-feasibility baseline without full custom training from scratch | `POC-production candidate` only | Good for experimentation speed, but it inherits the same English essay-domain mismatch as the training data |
+| `Arash-Alborz/personality-trait-predictor` | HF model; MIT license; DistilBERT + LIWC + Random Forest; predicts low/medium/high; model card reports modest macro F1 | Experimental categorical Big Five hints from interview-like text | Medium | A coarse personality classifier for research on open-ended prompts | Research only | Interesting because it is interview-oriented, but quality is too modest for even POC-production core scoring and it is still English-centric |
 | `vinai/phobert-base` | HF model; MIT license; strong Vietnamese transformer backbone | Vietnamese NER, classification, intent detection, text cleanup, support NLP | High | Better Vietnamese-language understanding than generic multilingual baselines on many tasks | Use if self-hosted Vietnamese NLP is needed | This is the safest Vietnamese base model in the list for custom NLP tasks |
 | `keepitreal/vietnamese-sbert` | HF sentence-transformers model for Vietnamese semantic search; license not clearly surfaced on the fetched card | Vietnamese-only semantic retrieval, FAQ search, similar-role search | Medium | Good semantic retrieval on Vietnamese-only corpora | Optional / needs license clarification | Promising for Vietnamese-only retrieval, but a clearer-license alternative may be easier to operationalize |
 | `intfloat/multilingual-e5-base` | HF model; multilingual; MIT license; 94 languages | Cross-lingual retrieval for English and Vietnamese role data, job descriptions, and evidence | High | Stronger semantic matching across mixed-language corpora | Preferred local embedding baseline | Best fit if the product keeps both English source data and Vietnamese product language in the same retrieval stack |
@@ -110,7 +124,8 @@ Do not use as the authoritative engine:
 Reason:
 
 - Assessment scoring needs auditability, versioning, and stable interpretation.
-- Text-inferred personality should be an experimental side channel, not the official score path.
+- A bounded model-scoring lane may still be useful for POC-production, but only with baseline comparison and governance.
+- Text-inferred personality from weak public resources should stay experimental until that standard is met.
 
 Expected result:
 
@@ -202,11 +217,18 @@ Integrate now into product planning and implementation notes:
 - `vinai/phobert-base` for optional Vietnamese NLP tasks
 - `intfloat/multilingual-e5-base` as the preferred local embedding option if a custom retrieval stack is needed
 - `tunguz/big-five-personality-test` and `edersoncorbari/ipip-neo-big-five-personality-120-item-original` for scoring validation and assessment-engine testing
+- `jingjietan/essays-big5` and `jingjietan/pandora-big5` as proof-of-feasibility corpora for a bounded model-scoring lane
+- `vladinc/bigfive-regression-model` as a quick public baseline to compare against custom fine-tuned models
+- a separate maturity label for any model-scoring lane:
+  - `POC-production candidate`
+  - `evaluation-only`
+  - `research-only`
 
 Keep as research only:
 
 - `Fatima0923/Automated-Personality-Prediction`
 - `jingjietan/kaggle-mbti`
+- `ZoeyShu/User_Profiles_MBTI`
 - `Minej/bert-base-personality`
 - `Arash-Alborz/personality-trait-predictor`
 - `batuhanmtl/job-skill-set`

@@ -1,0 +1,30 @@
+entries:
+  - major_id: engineering_technology
+    geography: "Vietnam urban centers"
+    demand_signal: 0.82
+    salary_signal: 0.76
+    freshness_score: 0.8
+    citations:
+      - "Fixture: technology hiring trend summary"
+      - "Fixture: engineering demand snapshot 2026-Q1"
+  - major_id: business_management
+    geography: "Vietnam nationwide"
+    demand_signal: 0.74
+    salary_signal: 0.7
+    freshness_score: 0.78
+    citations:
+      - "Fixture: business operations demand summary"
+  - major_id: social_education
+    geography: "Vietnam nationwide"
+    demand_signal: 0.68
+    salary_signal: 0.55
+    freshness_score: 0.72
+    citations:
+      - "Fixture: education and social services trend summary"
+  - major_id: creative_media
+    geography: "Vietnam urban centers"
+    demand_signal: 0.65
+    salary_signal: 0.6
+    freshness_score: 0.7
+    citations:
+      - "Fixture: media and design opportunity snapshot"
