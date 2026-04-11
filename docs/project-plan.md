@@ -1,5 +1,7 @@
 # Career DNA Vietnam Platform Project Plan
 
+> Migration note: this long-form plan predates the occupation-first deterministic v1 pivot. When it conflicts with current MVP wording, treat the following as the source of truth instead: `docs/decisions/adr-occupation-first-deterministic-v1.md`, `docs/architecture/occupation-scoring-contract.md`, and `docs/product/mvp-scope.md`.
+
 ## Executive Summary
 
 Career DNA Vietnam is a Vietnam-first AI career guidance platform aimed at reducing career mismatch, unemployment drift, and low-confidence career decisions for students, recent graduates, and early-career professionals. The core opportunity comes from a persistent market mismatch: a large labor pool, weak career-orientation systems, and a lack of localized products that combine psychometric assessment, skills analysis, and current Vietnamese labor-market evidence into actionable next steps.

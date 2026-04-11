@@ -1,21 +1,28 @@
-# Major Taxonomy And Crosswalk
+# Major Taxonomy And Crosswalk (Deferred Post-v1)
 
-## Problem
+## Status
 
-The launch wedge is `choose major first`, but much of the current architecture still thinks in `role-first` artifacts.
+This document is retained as a later-phase planning artifact only.
 
-That is a mismatch.
+Deterministic v1 is now governed by:
+- `docs/decisions/adr-occupation-first-deterministic-v1.md`
+- `docs/architecture/occupation-scoring-contract.md`
 
-## Core Rule
+## Current Rule
 
-For launch MVP, the primary recommendation contract should be `major-first`.
+For launch MVP, the primary recommendation contract is **occupation-first**, not major-first.
 
-That means:
-- recommend major clusters first
-- use role and labor-market data as downstream evidence
-- do not let role-fit become the only central object
+That means this crosswalk is **not** part of:
+- the deterministic ranking path
+- the v1 output contract
+- the v1 UI contract
+- any required test or acceptance gate for the MVP
 
-## Required Core Artifacts
+## What This File Still Covers
+
+The only allowed use of a major bridge after v1 is as a downstream explanatory layer once the occupation engine is stable.
+
+Potential future artifacts:
 
 ### `major_taxonomy_entry`
 
@@ -23,41 +30,19 @@ Represents:
 - major cluster
 - aliases
 - optional school/program mapping
-- related occupational families
+- related occupations
 
-### `major_fit_candidate_list`
-
-Represents:
-- ranked major clusters
-- component scores
-- assumptions
-- confidence markers
-
-### `major_to_role_crosswalk`
+### `occupation_to_major_bridge`
 
 Represents:
-- downstream mapping from major clusters to occupational families or role groups
-- not all majors need a one-to-one role mapping
+- downstream mapping from occupations to major families or programs
+- explicitly non-authoritative for deterministic v1
+- optional and curated, not assumed to exist for every occupation
 
-## Relationship To Existing Role Data
+## Guardrails
 
-Role/occupation data still matters, but as:
-- evidence layer
-- downstream labor-market context
-- later role-exploration support
-
-Not as:
-- the primary user-facing recommendation truth for launch MVP
-
-## Practical Recommendation
-
-Use:
-- major-first recommendation artifact
-- role families as supporting evidence and explanation
-- market evidence attached through major-to-role crosswalks
-
-This lets the system answer:
-- what major group fits me
-- what kinds of work it may connect to later
-
-without pretending a grade-12 user is choosing a final job title right now
+Until post-v1 work is explicitly approved:
+- do not require this bridge for occupation ranking
+- do not block results on missing major mappings
+- do not present mapped majors as the primary truth object
+- do not use this bridge to overwrite occupation scores

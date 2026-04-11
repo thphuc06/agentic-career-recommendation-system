@@ -1,5 +1,7 @@
 # Subsystem Implementation Options
 
+> Migration note: this option set predates the occupation-first deterministic v1 contract. Where it still assumes `major-fit` as the primary ranked object, defer to `docs/decisions/adr-occupation-first-deterministic-v1.md` and `docs/architecture/occupation-scoring-contract.md`.
+
 This document compares realistic implementation directions for the main Career DNA Vietnam subsystems without assuming the current architecture is final.
 
 ## Decision Drivers

@@ -8,13 +8,13 @@
 
 ## Primary Job To Be Done
 
-"Help me choose which major group fits me best before I finalize university preferences."
+"Help me understand which occupations fit me best before I finalize university preferences, so I can choose a realistic direction with evidence instead of guessing."
 
 ## Primary Output
 
 Every MVP recommendation should answer:
 
-- which major groups fit me best
+- which occupations fit me best
 - why they fit
 - what assumptions are driving the result
 - what Vietnam market evidence supports the recommendation
@@ -22,8 +22,8 @@ Every MVP recommendation should answer:
 
 ## Secondary Output
 
-- optional school/program linkage by major cluster
 - parent-friendly explanation layer
+- optional post-v1 occupation-to-major or program bridge
 
 ## Out of MVP
 
@@ -32,6 +32,9 @@ Every MVP recommendation should answer:
 - B2B screening
 - deep company linkage
 - free-form unconstrained psychometric scoring from chat alone
+- major mapping in deterministic v1
+- university program recommendation in deterministic v1
+- agentic AI in the critical path
 - admissions optimization
 - tutoring flows
 
@@ -43,9 +46,9 @@ The MVP scoring core should include:
 - response capture against fixed item IDs
 - deterministic baseline scoring
 - normalized baseline trait/fit outputs
-- bounded model scoring from structured inputs
-- deterministic-vs-model comparison
-- major-first shortlist generation
+- occupation-first shortlist generation
+- explicit partial-data handling and version metadata
+- fixed weights of `interest_fit = 0.60`, `work_fit = 0.20`, `market_fit = 0.20`
 
 Core battery:
 - RIASEC
@@ -55,48 +58,23 @@ Core battery:
 
 `IQ / logical reasoning`:
 - optional side signal only
-- not a major-fit primary driver
+- not a primary occupation-fit driver
 
-## Dual-Track Boundary
+## Deterministic Boundary
 
-### Deterministic baseline
-
-- remains the audit reference
-- remains required even if model scoring is enabled
-- should be stable, versioned, and interpretable
-
-### Bounded model scoring
-
-- may participate in MVP as `POC-production`
-- must consume structured assessment inputs, not arbitrary free chat
-- must emit typed artifacts with:
-  - model version
-  - confidence
-  - rationale anchors
-  - disagreement markers against the deterministic baseline
-
-### Agentic layer may:
-- score within the bounded scoring lane
-- explain the shortlist
-- synthesize evidence
-- draft the roadmap
-- adapt the narrative
-
-### Agentic layer may not:
-- silently replace the deterministic baseline without arbitration
-- overclaim unsupported market predictions
-- treat unvalidated public checkpoints as mature psychometric truth
+- The deterministic baseline remains the launch-MVP critical path.
+- The ranked object is the occupation, not the major group.
+- The runtime must stay auditable, versioned, and interpretable.
+- Any model-assisted explanation or later agentic layer must remain downstream of deterministic occupation ranking.
+- The critical path must not require free-form LLM scoring or autonomous reranking.
 
 ## Governance Requirement
 
-The MVP may accept `POC-production` model scoring, but it must not pretend that this is production-best-practice psychometric validation.
-
 Minimum MVP governance:
-- deterministic baseline kept for every session
-- model scoring snapshot stored separately
-- scoring diff logged
-- fallback rule when disagreement is high
-- later move to evaluation-level evidence before promoting the model path further
+- deterministic occupation ranking kept for every session
+- scoring formula version stored with every result
+- interest, work-fit, market, and missing-data fields stored separately
+- later model-assisted layers must remain clearly labeled and non-authoritative until independently validated
 
 ## Evidence Boundary
 
@@ -106,6 +84,8 @@ That means:
 - broad Vietnam demand/trend/salary context is acceptable
 - evidence supports the recommendation
 - evidence does not become the dominant recommendation truth
+- every market input must carry provenance and snapshot metadata
+- stale or missing market evidence must fall back to a neutral contribution instead of hidden inference
 
 ## Success Signals
 
@@ -116,7 +96,7 @@ MVP should be judged more by:
 - parent/student trust
 
 than by:
-- breadth of occupations covered
+- breadth of majors covered
 - depth of resume parsing
 - sophistication of autonomous conversation
 
@@ -127,4 +107,5 @@ Because the launch wedge is narrow:
 - keep unrelated later-phase agents out of the main MVP path
 - keep retrieval evidence-focused
 - keep scoring governance explicit
+- keep major mapping explicitly post-v1
 - postpone expensive lanes that mainly serve later segments

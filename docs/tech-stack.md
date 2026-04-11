@@ -25,8 +25,10 @@ Planning note:
 - the current stack recommendation below remains a strong option, not an immutable final decision
 - after the updated MVP clarification, the launch wedge is `grade-12 major-selection B2C`
 - for this wedge, `CV parsing` is out of launch MVP
-- the runtime split should be driven by whether `bounded model scoring + recommendation synthesis` are the real moving parts of MVP
-- the model-scoring path should be labeled `POC-production`, not psychometric-grade production
+- the deterministic critical path is now `occupation-first`
+- `major mapping` is deferred from deterministic v1
+- the runtime split should be driven by whether later explanation or synthesis lanes justify it, not by the ranking path
+- any model-scoring path must stay outside the deterministic critical path unless re-approved with new evidence
 
 See also: [Agentic Pattern Adoption Review](./agentic-pattern-adoption.md)
 
@@ -41,7 +43,7 @@ See also: [Agentic Pattern Adoption Review](./agentic-pattern-adoption.md)
 
 ## Assessment and Matching Boundary
 
-- The MVP should use a `dual-track scoring boundary`, not a deterministic-only doctrine.
+- The MVP should lock a deterministic occupation-ranking boundary first.
 - The assessment engine should use fixed item banks:
   - Holland / RIASEC: O*NET Interest Profiler 30-item or 60-item form
   - Big Five: IPIP-derived 20-item or 50-item form
@@ -52,13 +54,11 @@ See also: [Agentic Pattern Adoption Review](./agentic-pattern-adoption.md)
   - normalized score calculation
   - assessment versioning and audit metadata
 - The deterministic baseline should always produce a `deterministic_assessment_snapshot`.
-- The bounded model-scoring lane should produce a separate `model_scoring_snapshot` from structured responses or bounded derived features.
-- Spring should compare both via `scoring_diff` and apply an explicit arbitration policy before the final recommendation output.
-- Initial matching should be `major-first`, not role-first:
-  - `interest_fit` from user profile vs major cluster profile
-  - `work_style_fit` from Big Five and EQ-style proxies
-  - `market_fit` from demand, salary, and location evidence mapped through a major-to-role crosswalk
-- The agent should explain and personalize the recommendations after these fit signals are computed; it should not become an unconstrained psychometric truth source.
+- Initial matching should be `occupation-first`, not major-first:
+  - `interest_fit` from user RIASEC profile vs occupation RIASEC profile
+  - `work_fit` from normalized user work-style signals vs a derived occupation work-fit artifact
+  - `market_fit` from curated occupation market snapshots with provenance and freshness metadata
+- Any model-scoring or agentic layer should explain and personalize downstream of these deterministic fit signals; it should not become an unconstrained psychometric truth source.
 - `IQ / logical reasoning` should remain an optional side signal only, not a primary fit driver.
 
 ## Capability-to-Component Map
@@ -74,7 +74,7 @@ See also: [Agentic Pattern Adoption Review](./agentic-pattern-adoption.md)
 | Tool access for agents | AgentCore Gateway or internal MCP-compatible wrapper | Safe, controlled access from agent runtime to domain actions |
 | Transactional storage | Aurora PostgreSQL | Strong fit for relational user/profile/recommendation data |
 | Knowledge artifacts | Amazon S3 | Cheap, durable storage for resumes, reports, and source artifacts |
-| RAG layer | Metadata-first curated retrieval with an abstraction that can later add semantic search or managed RAG | Better fit for an evidence-support layer that should stay simpler than the scoring and major-fit core |
+| RAG layer | Metadata-first curated retrieval with an abstraction that can later add semantic search or managed RAG | Better fit for an evidence-support layer that should stay simpler than the deterministic occupation-fit core |
 | Session memory | DynamoDB only if conversational memory is needed | Useful for chat continuity without polluting canonical recommendation data |
 | Async job handling | SQS + EventBridge | Reliable decoupling for recommendation jobs and refresh workflows |
 | Telemetry | CloudWatch + AgentCore Observability | Operational + agent-specific visibility |
@@ -157,9 +157,9 @@ Recommended tool surface:
 - `get_assessment_definition`
 - `get_assessment_snapshot`
 - `get_model_scoring_snapshot`
-- `get_major_fit_candidates`
+- `get_occupation_candidates`
 - `search_market_evidence`
-- `get_major_taxonomy`
+- `get_occupation_profile`
 - `save_recommendation_package`
 - `schedule_followup_checkin`
 
@@ -168,7 +168,7 @@ Recommendation:
 - The supervisor should not invent data access paths.
 - The supervisor should call approved tools and specialist agents only.
 - The QA/safety stage should be mandatory before saving the final report.
-- The deterministic baseline, model-scoring snapshot, and arbitration verdict should all remain inspectable and versioned.
+- The deterministic occupation ranking, any downstream model-scoring snapshot, and the final recommendation package should remain inspectable and versioned.
 
 ## CV Ingestion Strategy
 

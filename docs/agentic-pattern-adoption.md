@@ -1,5 +1,7 @@
 # Career DNA Vietnam Platform Agentic Pattern Adoption Review
 
+> Superseded-for-v1 note: this review remains useful for later-phase agent design, but the deterministic MVP critical path is now occupation-first and non-agentic. Use `docs/decisions/adr-occupation-first-deterministic-v1.md` and `docs/architecture/occupation-scoring-contract.md` for v1 execution rules.
+
 Log date: April 8, 2026
 
 Sources reviewed:

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted with open follow-ups
+Accepted with open follow-ups; deterministic ranking direction superseded in part by `adr-occupation-first-deterministic-v1`
 
 ## Decision
 
@@ -11,7 +11,7 @@ Use conservative MVP implementation choices for the deterministic core, and post
 ## Chosen Directions
 
 - assessment engine: deterministic Spring module
-- role-fit engine: deterministic table-driven engine
+- occupation-fit engine: deterministic table-driven engine
 - retrieval layer: metadata-first behind an abstraction
 - CV parsing: out of MVP
 - Vietnamese NLP: no dedicated lane at launch
@@ -39,3 +39,4 @@ Use conservative MVP implementation choices for the deterministic core, and post
 - define bounded rerank guardrails
 - define Vietnam source hierarchy for market evidence
 - clarify when orchestration should split from Spring
+- keep major mapping out of deterministic v1 until an explicit post-v1 bridge is approved

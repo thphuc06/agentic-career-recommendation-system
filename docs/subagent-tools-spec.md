@@ -1,5 +1,7 @@
 # Career DNA Vietnam Platform Subagent Tool Mapping Spec
 
+> Superseded-for-v1 note: this document is now a later-phase tool-mapping reference. Deterministic v1 ranking is occupation-first and does not depend on agentic orchestration, major-first ranking, or a major bridge in the critical path.
+
 Log date: April 8, 2026
 
 See also:
