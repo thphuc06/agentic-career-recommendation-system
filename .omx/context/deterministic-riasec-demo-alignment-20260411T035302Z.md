@@ -1,0 +1,34 @@
+# Context Snapshot: deterministic-riasec-demo-alignment
+
+- Task statement: Validate whether the user's proposed deterministic RIASEC -> O*NET -> occupation -> major-group demo aligns with the repository docs/data/code, and clarify the exact MVP boundary before planning implementation.
+- Desired outcome: An execution-ready spec for the next step toward a non-agentic MVP/demo and likely follow-on implementation of a test UI.
+- Stated solution: Use O*NET Interest Profiler, compute a 6D RIASEC vector, join O*NET Occupation Data + Interests by O*NET-SOC Code, rank occupations deterministically, bridge to curated major groups, and keep AI out of the critical path for the first demo.
+- Probable intent hypothesis: De-risk the project by proving an auditable career-matching baseline before adding agentic AI or model scoring.
+- Known facts/evidence:
+  - Repo is accessible and contains docs/, data/, src/, tests/, and .omx/ state.
+  - README says this scaffold is 'major-first' and 'deterministic-first'.
+  - Existing FastAPI scaffold exposes assessment definitions and /recommend, but currently ranks major clusters from fixture taxonomy rather than O*NET occupations.
+  - Current fixtures include RIASEC, Big Five, EQ-style SJT, major taxonomy, and market evidence.
+  - data/ does not currently contain O*NET occupation datasets or an occupation->major bridge table.
+  - Persisted OMX working memory from 2026-04-09 says docs were previously reviewed; key boundary: deterministic core first, separate production vs research, and no free-form LLM psychometric scoring.
+- Constraints:
+  - Follow AGENTS guidance for this subtree and keep docs in sync when direction changes.
+  - Deep-interview mode clarifies requirements only; no direct implementation in this mode.
+  - User now indicates 'no agentic AI at first' for the demo.
+- Unknowns/open questions:
+  - Whether the launch/demo UX should remain major-first or change to occupation-first.
+  - Whether Big Five/EQ remain present in the assessment UI but excluded from scoring, or are deferred entirely.
+  - Whether this demo is a throwaway POC lane or the intended foundation for the repository's main implementation path.
+  - Exact scope for the requested test UI.
+- Decision-boundary unknowns:
+  - May the implementation temporarily diverge from current major-first docs/scaffold if occupation-first is the preferred MVP?
+  - Should docs be rewritten now, or should the implementation stay compatible with the existing major-first narrative?
+- Likely codebase touchpoints:
+  - docs/project-plan.md
+  - docs/tech-stack.md
+  - docs/agent-architecture.md
+  - docs/ai-resource-evaluation.md
+  - src/career_dna_poc/matching.py
+  - src/career_dna_poc/pipeline.py
+  - src/career_dna_poc/service.py
+  - data/fixtures/*
