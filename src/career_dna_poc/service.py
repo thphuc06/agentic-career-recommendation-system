@@ -56,24 +56,7 @@ def market_evidence() -> dict[str, object]:
 @app.post("/recommend")
 def recommend(submission: AssessmentSubmission) -> dict[str, object]:
     draft, qa = run_pipeline(submission)
-    recommendation_payload = draft.model_dump(mode="json")
-    recommendation_payload["major_fit_candidate_list"] = {
-        "artifact_type": "major_fit_candidate_list",
-        "candidates": [
-            {
-                "major_id": candidate["onet_soc_code"],
-                "cluster_name": candidate["title"],
-                "interest_fit": candidate["interest_fit"],
-                "work_style_fit": candidate["work_fit"],
-                "market_fit": candidate["market_fit"],
-                "overall_score": candidate["overall_score"],
-                "supporting_role_families": candidate["supporting_role_families"],
-                "rationale": candidate["rationale"],
-            }
-            for candidate in recommendation_payload["occupation_fit_candidate_list"]["candidates"]
-        ],
-    }
     return {
-        "recommendation_draft": recommendation_payload,
+        "recommendation_draft": draft.model_dump(mode="json"),
         "qa_verdict": qa.model_dump(mode="json"),
     }
