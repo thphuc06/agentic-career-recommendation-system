@@ -1,0 +1,18 @@
+identity_version: "onet-fixture-2026.04-v1"
+occupations:
+  - onet_soc_code: "15-1252.00"
+    title: "Software Developers"
+    description: "Design, build, test, and maintain software applications and digital systems."
+    related_role_families: ["software-engineering", "product-engineering", "automation"]
+  - onet_soc_code: "11-2021.00"
+    title: "Marketing Managers"
+    description: "Plan market strategy, coordinate campaigns, and align commercial execution with business goals."
+    related_role_families: ["marketing", "brand-strategy", "commercial-operations"]
+  - onet_soc_code: "21-1012.00"
+    title: "Educational, Guidance, and Career Counselors and Advisors"
+    description: "Support learners with guidance, counseling, and career planning across academic transitions."
+    related_role_families: ["counseling", "student-support", "education-services"]
+  - onet_soc_code: "27-1024.00"
+    title: "Graphic Designers"
+    description: "Create visual concepts and communication assets across digital and print experiences."
+    related_role_families: ["design", "creative-production", "content"]

@@ -1,0 +1,12 @@
+workfit_mapping_version: "derived-big5-eq-v1"
+derivation_artifact: "big5-plus-eq-fixture-2026.04"
+entries:
+  - onet_soc_code: "15-1252.00"
+    work_style_profile: {O: 0.67, C_big5: 0.79, E_big5: 0.36, A_big5: 0.44, N: 0.34}
+    eq_profile: {self_awareness: 0.61, empathy: 0.46, regulation: 0.73, conflict_handling: 0.56}
+  - onet_soc_code: "11-2021.00"
+    work_style_profile: {O: 0.58, C_big5: 0.68, E_big5: 0.82, A_big5: 0.61, N: 0.37}
+    eq_profile: {self_awareness: 0.66, empathy: 0.62, regulation: 0.64, conflict_handling: 0.72}
+  - onet_soc_code: "21-1012.00"
+    work_style_profile: {O: 0.62, C_big5: 0.56, E_big5: 0.57, A_big5: 0.86, N: 0.42}
+    eq_profile: {self_awareness: 0.72, empathy: 0.88, regulation: 0.63, conflict_handling: 0.78}

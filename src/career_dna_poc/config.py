@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
-import os
 
 from pydantic import BaseModel
 
@@ -20,11 +20,12 @@ class Settings(BaseModel):
     use_bedrock_explanations: bool = os.getenv("USE_BEDROCK_EXPLANATIONS", "0") == "1"
     resource_manifest_path: Path = RESOURCE_DIR / "resource_manifest.yaml"
     assessments_path: Path = FIXTURE_DIR / "assessment_definitions.yaml"
-    majors_path: Path = FIXTURE_DIR / "major_taxonomy.yaml"
-    evidence_path: Path = FIXTURE_DIR / "market_evidence.yaml"
+    occupation_catalog_path: Path = FIXTURE_DIR / "occupation_catalog.yaml"
+    occupation_interest_profiles_path: Path = FIXTURE_DIR / "occupation_interest_profiles.yaml"
+    occupation_workfit_profiles_path: Path = FIXTURE_DIR / "occupation_workfit_profiles.yaml"
+    market_evidence_path: Path = FIXTURE_DIR / "occupation_market_evidence.yaml"
 
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     return Settings()
-

@@ -3,7 +3,28 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+
+RIASEC_DIMENSIONS = ("R", "I", "A", "S", "E", "C")
+BIG_FIVE_DIMENSIONS = ("O", "C_big5", "E_big5", "A_big5", "N")
+EQ_DIMENSIONS = ("self_awareness", "empathy", "regulation", "conflict_handling")
+
+
+def _validate_profile_dimensions(profile: dict[str, float], expected: tuple[str, ...], label: str) -> dict[str, float]:
+    missing = [dimension for dimension in expected if dimension not in profile]
+    extra = [dimension for dimension in profile if dimension not in expected]
+    if missing or extra:
+        issues = []
+        if missing:
+            issues.append(f"missing={missing}")
+        if extra:
+            issues.append(f"extra={extra}")
+        raise ValueError(f"{label} dimensions invalid ({', '.join(issues)})")
+    for dimension, value in profile.items():
+        if not 0 <= value <= 1:
+            raise ValueError(f"{label} dimension '{dimension}' must be between 0 and 1")
+    return profile
 
 
 class AnswerOption(BaseModel):
@@ -88,6 +109,79 @@ class ScoringArbitrationVerdict(BaseModel):
     visible_model_output: bool = False
 
 
+class OccupationIdentityEntry(BaseModel):
+    onet_soc_code: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    description: str = Field(min_length=1)
+    related_role_families: list[str] = Field(default_factory=list)
+
+
+class OccupationCatalogFixture(BaseModel):
+    identity_version: str = Field(min_length=1)
+    occupations: list[OccupationIdentityEntry]
+
+
+class OccupationInterestProfileEntry(BaseModel):
+    onet_soc_code: str = Field(min_length=1)
+    interest_profile: dict[str, float]
+
+    @field_validator("interest_profile")
+    @classmethod
+    def validate_interest_profile(cls, value: dict[str, float]) -> dict[str, float]:
+        return _validate_profile_dimensions(value, RIASEC_DIMENSIONS, "interest_profile")
+
+
+class OccupationInterestProfileFixture(BaseModel):
+    interest_profile_version: str = Field(min_length=1)
+    similarity_metric: str = Field(min_length=1)
+    entries: list[OccupationInterestProfileEntry]
+
+
+class OccupationWorkFitProfileEntry(BaseModel):
+    onet_soc_code: str = Field(min_length=1)
+    work_style_profile: dict[str, float]
+    eq_profile: dict[str, float]
+
+    @field_validator("work_style_profile")
+    @classmethod
+    def validate_work_style_profile(cls, value: dict[str, float]) -> dict[str, float]:
+        return _validate_profile_dimensions(value, BIG_FIVE_DIMENSIONS, "work_style_profile")
+
+    @field_validator("eq_profile")
+    @classmethod
+    def validate_eq_profile(cls, value: dict[str, float]) -> dict[str, float]:
+        return _validate_profile_dimensions(value, EQ_DIMENSIONS, "eq_profile")
+
+
+class OccupationWorkFitFixture(BaseModel):
+    workfit_mapping_version: str = Field(min_length=1)
+    derivation_artifact: str = Field(min_length=1)
+    entries: list[OccupationWorkFitProfileEntry]
+
+
+class OccupationMarketEvidenceEntry(BaseModel):
+    onet_soc_code: str = Field(min_length=1)
+    geography: str = Field(min_length=1)
+    demand_signal: float
+    salary_signal: float
+    freshness_score: float
+    provenance: str = Field(min_length=1)
+    citations: list[str] = Field(default_factory=list)
+
+    @field_validator("demand_signal", "salary_signal", "freshness_score")
+    @classmethod
+    def validate_score_signal(cls, value: float) -> float:
+        if not 0 <= value <= 1:
+            raise ValueError("market signals must be between 0 and 1")
+        return value
+
+
+class OccupationMarketEvidenceFixture(BaseModel):
+    market_snapshot_version: str = Field(min_length=1)
+    policy_version: str = Field(min_length=1)
+    entries: list[OccupationMarketEvidenceEntry]
+
+
 class MajorTaxonomyEntry(BaseModel):
     major_id: str
     cluster_name: str
@@ -123,16 +217,40 @@ class MarketEvidenceEntry(BaseModel):
     citations: list[str]
 
 
+class OccupationFitCandidate(BaseModel):
+    onet_soc_code: str
+    title: str
+    description: str
+    interest_fit: float
+    work_fit: float
+    market_fit: float
+    overall_score: float
+    scoring_formula_version: str
+    interest_profile_version: str
+    workfit_mapping_version: str
+    market_snapshot_version: str
+    supporting_role_families: list[str] = Field(default_factory=list)
+    missing_data_flags: list[str] = Field(default_factory=list)
+    rationale: list[str] = Field(default_factory=list)
+
+
+class OccupationFitCandidateList(BaseModel):
+    artifact_type: Literal["occupation_fit_candidate_list"] = "occupation_fit_candidate_list"
+    candidates: list[OccupationFitCandidate]
+
+
 class MarketEvidenceSnapshot(BaseModel):
     artifact_type: Literal["market_evidence_snapshot"] = "market_evidence_snapshot"
-    entries: list[MarketEvidenceEntry]
+    market_snapshot_version: str
+    policy_version: str
+    entries: list[OccupationMarketEvidenceEntry]
 
 
 class RecommendationDraft(BaseModel):
     artifact_type: Literal["recommendation_draft"] = "recommendation_draft"
     user_id: str
     deterministic_snapshot: DeterministicAssessmentSnapshot
-    major_fit_candidate_list: MajorFitCandidateList
+    occupation_fit_candidate_list: OccupationFitCandidateList
     market_evidence_snapshot: MarketEvidenceSnapshot
     narrative: str
     roadmap: list[str]

@@ -1,0 +1,28 @@
+market_snapshot_version: "vn-fixture-2026q1-v1"
+policy_version: "vn-market-missingness-v1"
+entries:
+  - onet_soc_code: "15-1252.00"
+    geography: "Vietnam urban centers"
+    demand_signal: 0.82
+    salary_signal: 0.76
+    freshness_score: 0.80
+    provenance: "fixture_local_manual"
+    citations:
+      - "Fixture: technology hiring trend summary"
+      - "Fixture: engineering demand snapshot 2026-Q1"
+  - onet_soc_code: "11-2021.00"
+    geography: "Vietnam nationwide"
+    demand_signal: 0.74
+    salary_signal: 0.70
+    freshness_score: 0.78
+    provenance: "fixture_local_manual"
+    citations:
+      - "Fixture: business operations demand summary"
+  - onet_soc_code: "27-1024.00"
+    geography: "Vietnam urban centers"
+    demand_signal: 0.65
+    salary_signal: 0.60
+    freshness_score: 0.70
+    provenance: "fixture_local_manual"
+    citations:
+      - "Fixture: media and design opportunity snapshot"

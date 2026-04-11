@@ -1,0 +1,11 @@
+interest_profile_version: "onet-riasec-fixture-2026.04-v1"
+similarity_metric: "pearson-correlation-normalized-v1"
+entries:
+  - onet_soc_code: "15-1252.00"
+    interest_profile: {R: 0.72, I: 0.88, A: 0.34, S: 0.26, E: 0.38, C: 0.58}
+  - onet_soc_code: "11-2021.00"
+    interest_profile: {R: 0.24, I: 0.42, A: 0.47, S: 0.58, E: 0.87, C: 0.64}
+  - onet_soc_code: "21-1012.00"
+    interest_profile: {R: 0.18, I: 0.54, A: 0.52, S: 0.91, E: 0.49, C: 0.48}
+  - onet_soc_code: "27-1024.00"
+    interest_profile: {R: 0.22, I: 0.44, A: 0.92, S: 0.43, E: 0.53, C: 0.33}
