@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career DNA Vietnam - Assessment</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Career DNA Vietnam</h1>
+            <p class="subtitle">
+                <span class="lang-vi">Khám phá nghề nghiệp phù hợp với bạn</span>
+                <span class="lang-en" style="display:none;">Discover your career fit</span>
+            </p>
+            <div class="lang-selector">
+                <button type="button" class="lang-btn active" data-lang="vi" onclick="setLanguage('vi')">Tiếng Việt</button>
+                <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="assessment-info">
+            <h2>
+                <span class="lang-vi">Bài đánh giá tính hướng nghề nghiệp</span>
+                <span class="lang-en" style="display:none;">Career Interest Assessment</span>
+            </h2>
+            <p>
+                <span class="lang-vi">Bài đánh giá này giúp xác định sở thích và tính cách của bạn để gợi ý các nghề nghiệp phù hợp.</span>
+                <span class="lang-en" style="display:none;">This assessment identifies your interests and personality to suggest suitable careers.</span>
+            </p>
+
+            <div class="controls-row">
+                <div class="mode-selector">
+                    <label>
+                        <span class="lang-vi">Chế độ:</span>
+                        <span class="lang-en" style="display:none;">Mode:</span>
+                    </label>
+                    <select id="mode-select">
+                        <option value="demo" {% if mode == 'demo' %}selected{% endif %}>
+                            <span class="lang-vi">Demo - RIASEC 30 + Big Five 20</span>
+                            Demo - RIASEC 30 + Big Five 20
+                        </option>
+                        <option value="extended" {% if mode == 'extended' %}selected{% endif %}>Extended (Coming soon)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <form action="/submit" method="post" id="assessment-form">
+            <input type="hidden" name="user_id" value="web-user">
+            <input type="hidden" name="locale" id="locale-field" value="vi-VN">
+
+            {% for assessment_id, assessment in assessments.items() %}
+            <section class="assessment-section">
+                <h3>{{ assessment.assessment_id | upper }}</h3>
+                <p class="assessment-desc">
+                    {% if assessment_id == 'riasec' %}
+                        <span class="lang-vi">Đánh giá sở thích nghề nghiệp theo mô hình RIASEC (6 nhóm)</span>
+                        <span class="lang-en" style="display:none;">RIASEC Interest Assessment (6 dimensions)</span>
+                    {% elif assessment_id in ('big_five', 'big5') %}
+                        <span class="lang-vi">Đánh giá tính cách theo mô hình Big Five (5 yếu tố)</span>
+                        <span class="lang-en" style="display:none;">Big Five Personality Assessment (5 factors)</span>
+                    {% elif assessment_id == 'eq_sjt' %}
+                        <span class="lang-vi">Đánh giá trí tuệ cảm xúc (EQ)</span>
+                        <span class="lang-en" style="display:none;">Emotional Intelligence Assessment (EQ)</span>
+                    {% endif %}
+                </p>
+
+                <div class="answer-legend">
+                    {% for opt in assessment["answer_options"] %}
+                    <span class="legend-item">
+                        <strong>{{ opt.value }}</strong> -
+                        <span class="lang-vi">{{ opt.label }}</span>
+                        {% if assessment_id == 'riasec' %}
+                            {% if opt.value == 1 %}<span class="lang-en" style="display:none;">Strongly Dislike</span>
+                            {% elif opt.value == 2 %}<span class="lang-en" style="display:none;">Dislike</span>
+                            {% elif opt.value == 3 %}<span class="lang-en" style="display:none;">Neutral</span>
+                            {% elif opt.value == 4 %}<span class="lang-en" style="display:none;">Like</span>
+                            {% elif opt.value == 5 %}<span class="lang-en" style="display:none;">Strongly Like</span>
+                            {% endif %}
+                        {% elif assessment_id in ('big_five', 'big5') %}
+                            {% if opt.value == 1 %}<span class="lang-en" style="display:none;">Very Inaccurate</span>
+                            {% elif opt.value == 2 %}<span class="lang-en" style="display:none;">Moderately Inaccurate</span>
+                            {% elif opt.value == 3 %}<span class="lang-en" style="display:none;">Neither</span>
+                            {% elif opt.value == 4 %}<span class="lang-en" style="display:none;">Moderately Accurate</span>
+                            {% elif opt.value == 5 %}<span class="lang-en" style="display:none;">Very Accurate</span>
+                            {% endif %}
+                        {% else %}
+                            <span class="lang-en" style="display:none;">{{ opt.label }}</span>
+                        {% endif %}
+                    </span>
+                    {% endfor %}
+                </div>
+
+                {% for item in assessment["items"] %}
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">{{ item.id }}</span>
+                        <span class="lang-vi">{{ item.get("prompt_vi", item.prompt) }}</span>
+                        <span class="lang-en" style="display:none;">{{ item.prompt }}</span>
+                        {% if item.reverse_scored %}
+                        <span class="reverse-badge">
+                            <span class="lang-vi">(nghịch đảo)</span>
+                            <span class="lang-en" style="display:none;">(reverse)</span>
+                        </span>
+                        {% endif %}
+                    </p>
+                    <div class="answer-options">
+                        {% for opt in assessment["answer_options"] %}
+                        <label class="radio-option">
+                            <input type="radio" name="answer_{{ item.id }}" value="{{ opt.value }}" required>
+                            <span>{{ opt.value }} -
+                                <span class="lang-vi">{{ opt.label }}</span>
+                                {% if assessment_id == 'riasec' %}
+                                    {% if opt.value == 1 %}<span class="lang-en" style="display:none;">Strongly Dislike</span>
+                                    {% elif opt.value == 2 %}<span class="lang-en" style="display:none;">Dislike</span>
+                                    {% elif opt.value == 3 %}<span class="lang-en" style="display:none;">Neutral</span>
+                                    {% elif opt.value == 4 %}<span class="lang-en" style="display:none;">Like</span>
+                                    {% elif opt.value == 5 %}<span class="lang-en" style="display:none;">Strongly Like</span>
+                                    {% endif %}
+                                {% elif assessment_id in ('big_five', 'big5') %}
+                                    {% if opt.value == 1 %}<span class="lang-en" style="display:none;">Very Inaccurate</span>
+                                    {% elif opt.value == 2 %}<span class="lang-en" style="display:none;">Moderately Inaccurate</span>
+                                    {% elif opt.value == 3 %}<span class="lang-en" style="display:none;">Neither</span>
+                                    {% elif opt.value == 4 %}<span class="lang-en" style="display:none;">Moderately Accurate</span>
+                                    {% elif opt.value == 5 %}<span class="lang-en" style="display:none;">Very Accurate</span>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="lang-en" style="display:none;">{{ opt.label }}</span>
+                                {% endif %}
+                            </span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </section>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">
+                    <span class="lang-vi">Gửi đánh giá & Xem kết quả</span>
+                    <span class="lang-en" style="display:none;">Submit Assessment & View Results</span>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>
+                <span class="lang-vi">Career DNA Vietnam POC &mdash; Gợi ý nghề nghiệp dựa trên đánh giá tất định.</span>
+                <span class="lang-en" style="display:none;">Career DNA Vietnam POC &mdash; Career recommendations based on deterministic assessment.</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function setLanguage(lang) {
+            // Update all lang-specific elements
+            document.querySelectorAll('.lang-vi').forEach(el => {
+                el.style.display = lang === 'vi' ? '' : 'none';
+            });
+            document.querySelectorAll('.lang-en').forEach(el => {
+                el.style.display = lang === 'en' ? '' : 'none';
+            });
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            // Update locale hidden field
+            document.getElementById('locale-field').value = lang === 'en' ? 'en-US' : 'vi-VN';
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+            // Save preference
+            localStorage.setItem('career-dna-lang', lang);
+        }
+
+        // Restore saved preference
+        const savedLang = localStorage.getItem('career-dna-lang');
+        if (savedLang === 'en') {
+            setLanguage('en');
+        }
+    </script>
+</body>
+</html>

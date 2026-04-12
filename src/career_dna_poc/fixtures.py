@@ -23,8 +23,42 @@ def _load_yaml(path: Path) -> Any:
         return yaml.safe_load(handle)
 
 
+def _load_yaml_safe(path: Path | None) -> Any | None:
+    """Load YAML if the path exists and is a file, otherwise return None."""
+    if path is None or not path.is_file():
+        return None
+    return _load_yaml(path)
+
+
+def _prefer_generated(
+    generated_path: Path,
+    fallback_path: Path,
+    label: str,
+) -> Path:
+    """Prefer generated artifact if it exists, otherwise fall back to fixture."""
+    if generated_path.is_file():
+        return generated_path
+    return fallback_path
+
+
 def load_assessment_definitions() -> dict[str, AssessmentDefinition]:
     settings = get_settings()
+    # Check for generated assessment banks first
+    generated_assessments = [
+        settings.generated_dir / "assessment_riasec_30.yaml",
+        settings.generated_dir / "assessment_big5_20.yaml",
+    ]
+    generated_banks = []
+    for ga_path in generated_assessments:
+        raw = _load_yaml_safe(ga_path)
+        if raw and "assessment_bank" in raw:
+            generated_banks.append(AssessmentDefinition.model_validate(raw["assessment_bank"]))
+
+    if generated_banks:
+        # Use generated assessment banks
+        return {bank.assessment_id: bank for bank in generated_banks}
+
+    # Fall back to fixture assessments
     raw = _load_yaml(settings.assessments_path)
     return {
         item["assessment_id"]: AssessmentDefinition.model_validate(item)
@@ -34,19 +68,34 @@ def load_assessment_definitions() -> dict[str, AssessmentDefinition]:
 
 def load_occupation_catalog() -> OccupationCatalogFixture:
     settings = get_settings()
-    raw = _load_yaml(settings.occupation_catalog_path)
+    active_path = _prefer_generated(
+        settings.generated_catalog_path,
+        settings.occupation_catalog_path,
+        "occupation_catalog",
+    )
+    raw = _load_yaml(active_path)
     return OccupationCatalogFixture.model_validate(raw)
 
 
 def load_occupation_interest_profiles() -> OccupationInterestProfileFixture:
     settings = get_settings()
-    raw = _load_yaml(settings.occupation_interest_profiles_path)
+    active_path = _prefer_generated(
+        settings.generated_interests_path,
+        settings.occupation_interest_profiles_path,
+        "occupation_interest_profiles",
+    )
+    raw = _load_yaml(active_path)
     return OccupationInterestProfileFixture.model_validate(raw)
 
 
 def load_occupation_workfit_profiles() -> OccupationWorkFitFixture:
     settings = get_settings()
-    raw = _load_yaml(settings.occupation_workfit_profiles_path)
+    active_path = _prefer_generated(
+        settings.generated_workfit_path,
+        settings.occupation_workfit_profiles_path,
+        "occupation_workfit_profiles",
+    )
+    raw = _load_yaml(active_path)
     return OccupationWorkFitFixture.model_validate(raw)
 
 

@@ -1,0 +1,59 @@
+# Big Five 20-item assessment bank (Mini-IPIP)
+# Source: Donnellan, M. B., Oswald, F. L., Baird, B. M., & Lucas, R. E. (2006).
+#   The Mini-IPIP Scales: Tiny-yet-effective measures of the Big Five factors of personality.
+#   Psychological Assessment, 18(2), 192-203.
+# Official item bank: https://ipip.ori.org/MiniIPIPKey.htm
+# License: IPIP items are in the public domain.
+#   https://ipip.ori.org/termsOfUse.htm
+# These are the OFFICIAL English item texts from the IPIP Mini-IPIP scoring key.
+# Vietnamese translations below are derived from official items.
+# Scale: 1=Very Inaccurate, 2=Moderately Inaccurate, 3=Neither, 4=Moderately Accurate, 5=Very Accurate
+# Reverse-scored items: response is flipped (6 - value).
+
+assessment_bank:
+  assessment_id: big_five
+  version: "mini-ipip-20-official-v1"
+  locale: en-US
+  scoring_version: "det-v4"
+  source: "Mini-IPIP (Donnellan et al., 2006)"
+  source_url: "https://ipip.ori.org/MiniIPIPKey.htm"
+  license_note: "IPIP items are in the public domain. See https://ipip.ori.org/termsOfUse.htm"
+  dimensions: [E_big5, A_big5, C_big5, N, O]
+  items_per_dimension: 4
+  total_items: 20
+  answer_options:
+    - {value: 1, label: "Very Inaccurate"}
+    - {value: 2, label: "Moderately Inaccurate"}
+    - {value: 3, label: "Neither Accurate Nor Inaccurate"}
+    - {value: 4, label: "Moderately Accurate"}
+    - {value: 5, label: "Very Accurate"}
+  items:
+    # Extraversion (E) — 4 items (2 normal, 2 reverse)
+    - {id: "BIG5_E_1", dimension: E_big5, prompt: "Am the life of the party.", prompt_vi: "Tôi là linh hồn của bữa tiệc.", reverse_scored: false}
+    - {id: "BIG5_E_2", dimension: E_big5, prompt: "Talk to a lot of different people at parties.", prompt_vi: "Tôi nói chuyện với nhiều người khác nhau ở các bữa tiệc.", reverse_scored: false}
+    - {id: "BIG5_E_3", dimension: E_big5, prompt: "Don't talk a lot.", prompt_vi: "Tôi không nói nhiều.", reverse_scored: true}
+    - {id: "BIG5_E_4", dimension: E_big5, prompt: "Keep in the background.", prompt_vi: "Tôi thường đứng ở hậu trường.", reverse_scored: true}
+
+    # Agreeableness (A) — 4 items (2 normal, 2 reverse)
+    - {id: "BIG5_A_1", dimension: A_big5, prompt: "Sympathize with others' feelings.", prompt_vi: "Tôi đồng cảm với cảm xúc của người khác.", reverse_scored: false}
+    - {id: "BIG5_A_2", dimension: A_big5, prompt: "Feel others' emotions.", prompt_vi: "Tôi cảm nhận được cảm xúc của người khác.", reverse_scored: false}
+    - {id: "BIG5_A_3", dimension: A_big5, prompt: "Am not really interested in others.", prompt_vi: "Tôi không thực sự quan tâm đến người khác.", reverse_scored: true}
+    - {id: "BIG5_A_4", dimension: A_big5, prompt: "Am not interested in other people's problems.", prompt_vi: "Tôi không quan tâm đến vấn đề của người khác.", reverse_scored: true}
+
+    # Conscientiousness (C) — 4 items (2 normal, 2 reverse)
+    - {id: "BIG5_C_1", dimension: C_big5, prompt: "Get chores done right away.", prompt_vi: "Tôi hoàn thành việc vặt ngay lập tức.", reverse_scored: false}
+    - {id: "BIG5_C_2", dimension: C_big5, prompt: "Like order.", prompt_vi: "Tôi thích sự ngăn nắp.", reverse_scored: false}
+    - {id: "BIG5_C_3", dimension: C_big5, prompt: "Often forget to put things back in their proper place.", prompt_vi: "Tôi thường quên cất đồ đúng chỗ.", reverse_scored: true}
+    - {id: "BIG5_C_4", dimension: C_big5, prompt: "Make a mess of things.", prompt_vi: "Tôi thường làm mọi thứ rối tung lên.", reverse_scored: true}
+
+    # Neuroticism (N) — 4 items (2 normal, 2 reverse)
+    - {id: "BIG5_N_1", dimension: N, prompt: "Have frequent mood swings.", prompt_vi: "Tôi thường xuyên thay đổi tâm trạng.", reverse_scored: false}
+    - {id: "BIG5_N_2", dimension: N, prompt: "Get upset easily.", prompt_vi: "Tôi dễ dàng bực bội.", reverse_scored: false}
+    - {id: "BIG5_N_3", dimension: N, prompt: "Am relaxed most of the time.", prompt_vi: "Tôi thường cảm thấy thoải mái.", reverse_scored: true}
+    - {id: "BIG5_N_4", dimension: N, prompt: "Seldom feel blue.", prompt_vi: "Tôi hiếm khi cảm thấy buồn.", reverse_scored: true}
+
+    # Openness/Intellect (O) — 4 items (2 normal, 2 reverse)
+    - {id: "BIG5_O_1", dimension: O, prompt: "Have a vivid imagination.", prompt_vi: "Tôi có trí tưởng tượng phong phú.", reverse_scored: false}
+    - {id: "BIG5_O_2", dimension: O, prompt: "Have difficulty understanding abstract ideas.", prompt_vi: "Tôi khó hiểu các ý tưởng trừu tượng.", reverse_scored: true}
+    - {id: "BIG5_O_3", dimension: O, prompt: "Am not interested in abstract ideas.", prompt_vi: "Tôi không quan tâm đến các ý tưởng trừu tượng.", reverse_scored: true}
+    - {id: "BIG5_O_4", dimension: O, prompt: "Do not have a good imagination.", prompt_vi: "Tôi không có trí tưởng tượng tốt.", reverse_scored: true}

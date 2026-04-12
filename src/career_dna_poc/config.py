@@ -25,6 +25,18 @@ class Settings(BaseModel):
     occupation_workfit_profiles_path: Path = FIXTURE_DIR / "occupation_workfit_profiles.yaml"
     market_evidence_path: Path = FIXTURE_DIR / "occupation_market_evidence.yaml"
 
+    # Generated artifact paths (preferred when available)
+    generated_dir: Path = DATA_DIR / "generated"
+    generated_assessments_path: Path | None = None
+    generated_catalog_path: Path = DATA_DIR / "generated" / "occupation_catalog.yaml"
+    generated_interests_path: Path = DATA_DIR / "generated" / "occupation_interest_profiles.yaml"
+    generated_workfit_path: Path = DATA_DIR / "generated" / "occupation_workfit_profiles.yaml"
+
+    # UI settings
+    ui_enabled: bool = os.getenv("ENABLE_UI", "1") == "1"
+    default_assessment_mode: str = os.getenv("DEFAULT_ASSESSMENT_MODE", "demo")  # demo | extended
+    top_k: int = int(os.getenv("TOP_K", "10"))
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

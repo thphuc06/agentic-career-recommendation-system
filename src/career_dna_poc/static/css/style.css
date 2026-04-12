@@ -1,0 +1,328 @@
+/* Career DNA Vietnam - Assessment UI Styles */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #16a34a;
+    --warning: #f59e0b;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--gray-900);
+    background: var(--gray-50);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+.header h1 { font-size: 1.75rem; font-weight: 700; }
+.header .subtitle { opacity: 0.9; margin-top: 0.25rem; }
+
+/* Language Selector */
+.lang-selector {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+.lang-btn {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 0.35rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.15s;
+}
+.lang-btn:hover { background: rgba(255,255,255,0.3); }
+.lang-btn.active { background: white; color: var(--primary-dark); border-color: white; }
+
+/* Assessment Info */
+.assessment-info {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 1.5rem 0;
+}
+.assessment-info h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.assessment-info p { color: var(--gray-700); font-size: 0.95rem; }
+
+.mode-selector {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.mode-selector label { font-weight: 600; font-size: 0.9rem; }
+.mode-selector select {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--gray-300);
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+.mode-note { color: var(--warning); font-size: 0.85rem; margin-top: 0.5rem; }
+
+.controls-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Assessment Section */
+.assessment-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 1.5rem 0;
+}
+.assessment-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    color: var(--primary);
+}
+.assessment.desc { font-size: 0.9rem; color: var(--gray-500); margin-bottom: 1rem; }
+
+.answer-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--gray-50);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+}
+.legend-item { font-size: 0.85rem; color: var(--gray-700); }
+
+/* Questions */
+.question-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--gray-200);
+}
+.question-item:last-child { border-bottom: none; }
+.question-text { font-size: 0.95rem; margin-bottom: 0.75rem; }
+.question-id {
+    font-weight: 700;
+    color: var(--primary);
+    margin-right: 0.5rem;
+    font-size: 0.8rem;
+}
+.reverse-badge {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    font-style: italic;
+}
+
+.answer-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.15s;
+}
+.radio-option:hover { background: var(--gray-100); }
+.radio-option input { accent-color: var(--primary); }
+
+/* Submit Button */
+.form-actions { text-align: center; margin: 2rem 0; }
+.btn-submit {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.btn-submit:hover { background: var(--primary-dark); }
+
+/* Results Page */
+.narrative-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 1.5rem 0;
+}
+.narrative-section h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.narrative-text { color: var(--gray-700); }
+
+.scores-summary {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 1.5rem 0;
+}
+.scores-summary h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+.scores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+}
+.score-card { text-align: center; }
+.score-label { display: block; font-weight: 600; font-size: 0.9rem; }
+.score-value { display: block; font-size: 1.1rem; color: var(--primary); font-weight: 700; }
+.score-bar {
+    height: 6px;
+    background: var(--gray-200);
+    border-radius: 3px;
+    margin-top: 0.35rem;
+    overflow: hidden;
+}
+.score-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+.completeness { margin-top: 1rem; font-size: 0.9rem; color: var(--gray-500); }
+
+/* Candidate Cards */
+.results-section { margin: 1.5rem 0; }
+.results-section h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+.candidate-list { display: flex; flex-direction: column; gap: 1rem; }
+.candidate-card {
+    background: white;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: box-shadow 0.15s;
+}
+.candidate-card:hover { box-shadow: var(--shadow-lg); }
+.candidate-rank {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 3rem;
+}
+.candidate-info { flex: 1; }
+.candidate-title { font-size: 1.1rem; font-weight: 600; }
+.candidate-desc { font-size: 0.9rem; color: var(--gray-700); margin-top: 0.25rem; }
+.candidate-code { font-size: 0.8rem; color: var(--gray-500); margin-top: 0.25rem; }
+.candidate-scores {
+    min-width: 120px;
+    text-align: right;
+}
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 0.15rem 0;
+}
+.score-label-small { color: var(--gray-500); }
+.score-value-small { font-weight: 600; }
+.score-row.overall {
+    border-top: 1px solid var(--gray-200);
+    margin-top: 0.25rem;
+    padding-top: 0.35rem;
+}
+.score-value-small.overall { color: var(--primary); font-size: 1rem; }
+.missing-data { margin-top: 0.5rem; }
+.missing-data small { color: var(--warning); }
+
+.no-results { text-align: center; padding: 2rem; color: var(--gray-500); }
+
+/* Roadmap */
+.roadmap-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 1.5rem 0;
+}
+.roadmap-section h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+.roadmap-list { padding-left: 1.5rem; }
+.roadmap-list li { margin-bottom: 0.5rem; color: var(--gray-700); }
+
+/* Actions */
+.actions { text-align: center; margin: 1.5rem 0; }
+.btn-back {
+    display: inline-block;
+    background: var(--gray-200);
+    color: var(--gray-900);
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.15s;
+}
+.btn-back:hover { background: var(--gray-300); }
+
+/* Debug */
+.debug-details { margin: 1.5rem 0; }
+.debug-details summary { cursor: pointer; color: var(--gray-500); font-size: 0.9rem; }
+.debug-json {
+    background: var(--gray-900);
+    color: #e5e7eb;
+    padding: 1rem;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    color: var(--gray-500);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--gray-200);
+    margin-top: 2rem;
+}
+.disclaimer { font-style: italic; margin-top: 0.25rem; }
+
+/* Responsive */
+@media (max-width: 640px) {
+    .candidate-card { flex-direction: column; }
+    .candidate-scores { text-align: left; min-width: auto; }
+    .answer-options { flex-direction: column; }
+    .scores-grid { grid-template-columns: repeat(2, 1fr); }
+}

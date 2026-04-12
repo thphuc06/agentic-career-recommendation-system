@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career DNA Vietnam - Assessment</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Career DNA Vietnam</h1>
+            <p class="subtitle">Khám phá nghề nghiệp phù hợp với bạn</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="assessment-info">
+            <h2>Bài đánh giá tính hướng nghề nghiệp</h2>
+            <p>Bài đánh giá này giúp xác định sở thích và tính cách của bạn để gợi ý các nghề nghiệp phù hợp.</p>
+
+            <div class="mode-selector">
+                <label for="mode-select">Chế độ:</label>
+                <select id="mode-select" onchange="updateMode()">
+                    <option value="demo" selected>Demo (Ngắn gọn - RIASEC 30 + Big Five 20)</option>
+                    <option value="extended" >Mở rộng (Sắp ra mắt)</option>
+                </select>
+                
+            </div>
+        </div>
+
+        <form action="/submit" method="post" id="assessment-form">
+            <input type="hidden" name="user_id" value="web-user">
+            <input type="hidden" name="locale" value="vi-VN">
+
+            
+            <section class="assessment-section">
+                <h3>RIASEC</h3>
+                <p class="assessment-desc">
+                    
+                        Đánh giá sở thích nghề nghiệp theo mô hình RIASEC (6 nhóm)
+                    
+                </p>
+
+                <div class="answer-legend">
+                    
+                    <span class="legend-item">
+                        <strong>1</strong> - Strongly Dislike
+                    </span>
+                    
+                    <span class="legend-item">
+                        <strong>2</strong> - Dislike
+                    </span>
+                    
+                    <span class="legend-item">
+                        <strong>3</strong> - Neutral
+                    </span>
+                    
+                    <span class="legend-item">
+                        <strong>4</strong> - Like
+                    </span>
+                    
+                    <span class="legend-item">
+                        <strong>5</strong> - Strongly Like
+                    </span>
+                    
+                </div>
+
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_R_1</span>
+                        Tôi thích làm tủ bếp bằng gỗ
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_1" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_1" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_1" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_1" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_1" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_R_2</span>
+                        Tôi thích sửa chữa máy giặt
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_2" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_2" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_2" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_2" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_2" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_R_3</span>
+                        Tôi thích lắp ráp linh kiện điện tử
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_3" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_3" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_3" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_3" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_3" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_R_4</span>
+                        Tôi thích làm việc với gỗ
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_4" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_4" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_4" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_4" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_4" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_R_5</span>
+                        Tôi thích sửa chữa động cơ xe hơi
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_5" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_5" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_5" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_5" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_R_5" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_I_1</span>
+                        Tôi thích nghiên cứu phát triển thuốc mới
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_1" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_1" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_1" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_1" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_1" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_I_2</span>
+                        Tôi thích phân tích dữ liệu để giải quyết vấn đề
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_2" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_2" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_2" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_2" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_2" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_I_3</span>
+                        Tôi thích làm thí nghiệm khoa học
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_3" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_3" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_3" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_3" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_3" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_I_4</span>
+                        Tôi thích tìm hiểu cách cơ thể hoạt động
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_4" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_4" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_4" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_4" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_4" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_I_5</span>
+                        Tôi thích giải các bài toán
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_5" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_5" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_5" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_5" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_I_5" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_A_1</span>
+                        Tôi thích viết truyện ngắn
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_1" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_1" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_1" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_1" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_1" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_A_2</span>
+                        Tôi thích vẽ tranh
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_2" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_2" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_2" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_2" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_2" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_A_3</span>
+                        Tôi thích chơi nhạc cụ
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_3" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_3" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_3" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_3" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_3" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_A_4</span>
+                        Tôi thích diễn kịch
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_4" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_4" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_4" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_4" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_4" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_A_5</span>
+                        Tôi thích thiết kế áp phích
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_5" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_5" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_5" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_5" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_A_5" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_S_1</span>
+                        Tôi thích giảng dạy một lớp học
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_1" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_1" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_1" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_1" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_1" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_S_2</span>
+                        Tôi thích giúp ai đó giải quyết vấn đề cá nhân
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_2" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_2" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_2" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_2" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_2" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_S_3</span>
+                        Tôi thích làm tình nguyện tại bệnh viện
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_3" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_3" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_3" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_3" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_3" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_S_4</span>
+                        Tôi thích tư vấn cho ai đó
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_4" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_4" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_4" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_4" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_4" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_S_5</span>
+                        Tôi thích tổ chức sự kiện cộng đồng
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_5" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_5" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_5" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_5" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_S_5" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_E_1</span>
+                        Tôi thích bán hàng
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_1" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_1" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_1" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_1" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_1" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_E_2</span>
+                        Tôi thích dẫn dắt một nhóm
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_2" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_2" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_2" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_2" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_2" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_E_3</span>
+                        Tôi thích khởi nghiệp kinh doanh
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_3" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_3" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_3" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_3" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_3" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_E_4</span>
+                        Tôi thích quản lý một dự án
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_4" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_4" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_4" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_4" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_4" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_E_5</span>
+                        Tôi thích thuyết phục người khác mua thứ gì đó
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_5" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_5" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_5" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_5" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_E_5" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_C_1</span>
+                        Tôi thích sắp xếp hồ sơ tài liệu
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_1" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_1" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_1" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_1" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_1" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_C_2</span>
+                        Tôi thích theo dõi kiểm kê hàng hóa
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_2" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_2" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_2" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_2" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_2" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_C_3</span>
+                        Tôi thích đánh máy báo cáo
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_3" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_3" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_3" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_3" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_3" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_C_4</span>
+                        Tôi thích làm việc với các con số
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_4" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_4" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_4" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_4" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_4" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">RIASEC_C_5</span>
+                        Tôi thích lưu trữ và bảo quản hồ sơ
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_5" value="1" required>
+                            <span>1 - Strongly Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_5" value="2" required>
+                            <span>2 - Dislike</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_5" value="3" required>
+                            <span>3 - Neutral</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_5" value="4" required>
+                            <span>4 - Like</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_RIASEC_C_5" value="5" required>
+                            <span>5 - Strongly Like</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+            </section>
+            
+            <section class="assessment-section">
+                <h3>BIG_FIVE</h3>
+                <p class="assessment-desc">
+                    
+                        Đánh giá tính cách theo mô hình Big Five (5 yếu tố)
+                    
+                </p>
+
+                <div class="answer-legend">
+                    
+                    <span class="legend-item">
+                        <strong>1</strong> - Very Inaccurate
+                    </span>
+                    
+                    <span class="legend-item">
+                        <strong>2</strong> - Moderately Inaccurate
+                    </span>
+                    
+                    <span class="legend-item">
+                        <strong>3</strong> - Neither Accurate Nor Inaccurate
+                    </span>
+                    
+                    <span class="legend-item">
+                        <strong>4</strong> - Moderately Accurate
+                    </span>
+                    
+                    <span class="legend-item">
+                        <strong>5</strong> - Very Accurate
+                    </span>
+                    
+                </div>
+
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_E_1</span>
+                        Tôi là linh hồn của bữa tiệc.
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_1" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_1" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_1" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_1" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_1" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_E_2</span>
+                        Tôi nói chuyện với nhiều người khác nhau ở các bữa tiệc.
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_2" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_2" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_2" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_2" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_2" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_E_3</span>
+                        Tôi không nói nhiều.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_3" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_3" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_3" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_3" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_3" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_E_4</span>
+                        Tôi thường đứng ở hậu trường.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_4" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_4" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_4" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_4" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_E_4" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_A_1</span>
+                        Tôi đồng cảm với cảm xúc của người khác.
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_1" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_1" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_1" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_1" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_1" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_A_2</span>
+                        Tôi cảm nhận được cảm xúc của người khác.
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_2" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_2" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_2" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_2" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_2" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_A_3</span>
+                        Tôi không thực sự quan tâm đến người khác.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_3" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_3" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_3" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_3" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_3" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_A_4</span>
+                        Tôi không quan tâm đến vấn đề của người khác.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_4" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_4" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_4" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_4" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_A_4" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_C_1</span>
+                        Tôi hoàn thành việc vặt ngay lập tức.
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_1" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_1" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_1" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_1" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_1" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_C_2</span>
+                        Tôi thích sự ngăn nắp.
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_2" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_2" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_2" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_2" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_2" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_C_3</span>
+                        Tôi thường quên cất đồ đúng chỗ.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_3" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_3" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_3" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_3" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_3" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_C_4</span>
+                        Tôi thường làm mọi thứ rối tung lên.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_4" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_4" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_4" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_4" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_C_4" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_N_1</span>
+                        Tôi thường xuyên thay đổi tâm trạng.
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_1" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_1" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_1" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_1" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_1" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_N_2</span>
+                        Tôi dễ dàng bực bội.
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_2" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_2" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_2" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_2" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_2" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_N_3</span>
+                        Tôi thường cảm thấy thoải mái.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_3" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_3" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_3" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_3" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_3" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_N_4</span>
+                        Tôi hiếm khi cảm thấy buồn.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_4" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_4" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_4" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_4" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_N_4" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_O_1</span>
+                        Tôi có trí tưởng tượng phong phú.
+                        
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_1" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_1" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_1" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_1" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_1" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_O_2</span>
+                        Tôi khó hiểu các ý tưởng trừu tượng.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_2" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_2" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_2" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_2" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_2" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_O_3</span>
+                        Tôi không quan tâm đến các ý tưởng trừu tượng.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_3" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_3" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_3" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_3" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_3" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <p class="question-text">
+                        <span class="question-id">BIG5_O_4</span>
+                        Tôi không có trí tưởng tượng tốt.
+                        <span class="reverse-badge">(reverse scored)</span>
+                    </p>
+                    <div class="answer-options">
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_4" value="1" required>
+                            <span>1 - Very Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_4" value="2" required>
+                            <span>2 - Moderately Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_4" value="3" required>
+                            <span>3 - Neither Accurate Nor Inaccurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_4" value="4" required>
+                            <span>4 - Moderately Accurate</span>
+                        </label>
+                        
+                        <label class="radio-option">
+                            <input type="radio" name="answer_BIG5_O_4" value="5" required>
+                            <span>5 - Very Accurate</span>
+                        </label>
+                        
+                    </div>
+                </div>
+                
+            </section>
+            
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Gửi đánh giá & Xem kết quả</button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Career DNA Vietnam POC &mdash; Gợi ý nghề nghiệp dựa trên đánh giá tất định.</p>
+        </div>
+    </footer>
+
+    <script>
+        function updateMode() {
+            const mode = document.getElementById('mode-select').value;
+            if (mode === 'extended') {
+                alert('Chế độ mở rộng chưa khả dụng. Vui lòng sử dụng chế độ demo.');
+                document.getElementById('mode-select').value = 'demo';
+            }
+        }
+    </script>
+</body>
+</html>

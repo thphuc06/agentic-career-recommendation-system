@@ -3,12 +3,12 @@
   "mode": "team",
   "iteration": 0,
   "max_iterations": 50,
-  "current_phase": "failed",
-  "task_description": "Tá»« giá» dá»±a vÃ o nhá»¯ng gÃ¬ Ä‘Ã£ observe Ä‘Æ°á»£c hÃ£y cáº­p nháº­t doc cá»§a project cá»§a tÃ´i cho Ä‘áº§y Ä‘á»§ nháº¥t, cÃ³ thá»ƒ táº¡o thÃªm folder, file Ä‘á»ƒ specify rÃµ cÃ¡c má»¥c quan trá»ng, triá»ƒn khai, scope,... rÃµ rÃ ng, náº¿u muá»‘n gá»™p file hay gÃ¬ Ä‘Ã³ thÃ¬ cá»© lÃ m, miá»…n sao cuá»‘i cÃ¹ng cÃ³ 1 doc hoÃ n chá»‰nh, cÃ³ thá»ƒ váº½ Ä‘Æ°á»£c visualization, flow, ... bÃªn cáº¡nh tech thÃ¬ cÃ²n cÃ³ business insight ná»¯a nhÃ©, vÃ  Ä‘á»‘i vá»›i cÃ¡c options thÃ¬ cÃ³ thá»ƒ Ä‘Æ°a vÃ o tradeoff náº¿u cÃ³",
+  "current_phase": "completed",
+  "task_description": "Inspect and recover occupation-first team; integrate successful worker outputs; finish pending validation lane",
   "started_at": "2026-04-09T17:13:43.043Z",
   "tmux_pane_id": "%1",
   "tmux_pane_set_at": "2026-04-09T17:13:43.043Z",
-  "team_name": "t-gi-d-a-v-o-nh-ng-g-observe-c",
+  "team_name": "occupation-first-deterministic",
   "agent_count": 3,
   "agent_types": "executor",
   "available_agent_types": [
@@ -67,6 +67,14 @@
       "reasoningEffort": "high"
     }
   ],
-  "completed_at": "2026-04-09T17:13:43.048Z",
-  "last_turn_at": "2026-04-10T02:10:04.016Z"
+  "completed_at": "2026-04-11T06:37:00Z",
+  "last_turn_at": "2026-04-10T02:10:04.016Z",
+  "worker_summary": {
+    "worker_1": "completed and integrated",
+    "worker_2": "completed and integrated",
+    "worker_3": "completed and integrated",
+    "worker_4": "never initialized / no heartbeat"
+  },
+  "result": "recovered_locally_and_completed",
+  "final_head": "d650be0"
 }

@@ -1,9 +1,13 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
+try:
+    from datetime import UTC  # Python 3.11+
+except ImportError:
+    UTC = timezone.utc  # Python 3.10 fallback
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, ConfigDict
 
 
 RIASEC_DIMENSIONS = ("R", "I", "A", "S", "E", "C")
@@ -33,6 +37,7 @@ class AnswerOption(BaseModel):
 
 
 class AssessmentItem(BaseModel):
+    model_config = ConfigDict(extra="allow")
     id: str
     dimension: str
     prompt: str
@@ -122,6 +127,7 @@ class OccupationCatalogFixture(BaseModel):
 
 
 class OccupationInterestProfileEntry(BaseModel):
+    model_config = ConfigDict(extra="allow")
     onet_soc_code: str = Field(min_length=1)
     interest_profile: dict[str, float]
 

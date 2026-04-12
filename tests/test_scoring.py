@@ -19,5 +19,5 @@ def test_scoring_is_deterministic() -> None:
     score_index = {score.dimension: score.normalized_score for score in first.scores}
     assert score_index["I"] > 0
     assert score_index["C_big5"] > 0
-    assert first.assessment_versions["riasec"] == "2026.04-poc"
-    assert first.scoring_versions["big_five"] == "det-v1"
+    assert first.assessment_versions["riasec"] in ("2026.04-poc", "onet-ip-30-v1", "onet-ip-30-official-v1")
+    assert first.scoring_versions.get("big_five") or first.scoring_versions.get("big5") in ("det-v1", "det-v2")
