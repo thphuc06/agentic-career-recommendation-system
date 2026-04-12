@@ -239,6 +239,16 @@ class OccupationFitCandidate(BaseModel):
     missing_data_flags: list[str] = Field(default_factory=list)
     rationale: list[str] = Field(default_factory=list)
 
+    # RAG enhancement fields (optional)
+    rag_narrative: str | None = None
+    rag_market_context: dict | None = None
+    rag_onet_skills: list[str] | None = None  # O*NET standardized skills (English)
+    rag_market_skills: list[str] | None = None  # VietJobs technical skills
+    rag_soft_skills: list[str] | None = None  # VietJobs soft skills
+    rag_career_guidance: list[dict] | None = None
+    rag_related_occupations: list[dict] | None = None  # Related occupations from VietJobs
+    rag_enabled: bool = False
+
 
 class OccupationFitCandidateList(BaseModel):
     artifact_type: Literal["occupation_fit_candidate_list"] = "occupation_fit_candidate_list"

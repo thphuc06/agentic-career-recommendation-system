@@ -1,0 +1,939 @@
+{
+  "occupation_mapping": [
+    {
+      "occupation": "Software Developers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.393,
+      "relevance_rate_top5": 0.8,
+      "matched_keywords": [
+        "developer",
+        "engineer"
+      ],
+      "missing_keywords": [
+        "software",
+        "programmer"
+      ],
+      "top_jobs": [
+        "Lập Trình Viên. Net",
+        "Senior Java Developer",
+        "Frontend Developer (.Net, Html, Css, JavaScript)"
+      ]
+    },
+    {
+      "occupation": "Registered Nurses",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.335,
+      "relevance_rate_top5": 0.2,
+      "matched_keywords": [
+        "y tá",
+        "điều dưỡng"
+      ],
+      "missing_keywords": [
+        "nurse",
+        "bệnh viện"
+      ],
+      "top_jobs": [
+        "Nữ Hộ Sinh (Fulltime/ Parttime)",
+        "Nhân Viên Đặt Lịch Hẹn",
+        "Điều Dưỡng Viên"
+      ]
+    },
+    {
+      "occupation": "Accountants and Auditors",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.356,
+      "relevance_rate_top5": 0.8,
+      "matched_keywords": [
+        "kế toán",
+        "accountant"
+      ],
+      "missing_keywords": [
+        "audit",
+        "kiểm toán"
+      ],
+      "top_jobs": [
+        "Trưởng Nhóm Tư Vấn Kế Toán Và Thuế",
+        "Kế Toán Kiêm Admin (Mới Ra Trường)",
+        "Kế Toán Vị Trí Payable Accountant"
+      ]
+    },
+    {
+      "occupation": "Mechanical Engineers",
+      "status": "PASS",
+      "job_count": 20,
+      "keyword_match_rate": 1.0,
+      "avg_similarity": 0.343,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "kỹ sư",
+        "mechanical",
+        "engineer",
+        "cơ khí"
+      ],
+      "missing_keywords": [],
+      "top_jobs": [
+        "Sales Engineer Manager",
+        "Kỹ Sư Cơ Khí/ Mechanical Engineer",
+        "Hardware Design Engineer"
+      ]
+    },
+    {
+      "occupation": "Elementary School Teachers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.38,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "giáo viên",
+        "teacher"
+      ],
+      "missing_keywords": [
+        "giảng dạy",
+        "sư phạm"
+      ],
+      "top_jobs": [
+        "English Teacher For Kindergarten Kids (Fulltime)",
+        "Giáo Viên STEM - Song Ngữ",
+        "Giáo Viên Vật Lý (Physics Teacher) Bằng Tiếng Anh"
+      ]
+    },
+    {
+      "occupation": "Marketing Managers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.25,
+      "avg_similarity": 0.48,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "marketing"
+      ],
+      "missing_keywords": [
+        "tiếp thị",
+        "quảng cáo",
+        "digital marketing"
+      ],
+      "top_jobs": [
+        "Marketing Manager",
+        "Marketing Manager",
+        "Manager Marketing"
+      ]
+    },
+    {
+      "occupation": "Graphic Designers",
+      "status": "PASS",
+      "job_count": 20,
+      "keyword_match_rate": 0.8,
+      "avg_similarity": 0.431,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "thiết kế",
+        "design",
+        "graphic",
+        "designer"
+      ],
+      "missing_keywords": [
+        "UI/UX"
+      ],
+      "top_jobs": [
+        "Graphic Designer (Senior) - Ngành Mỹ Phẩm",
+        "Nhân Viên Thiết Kế Graphic Designer",
+        "Graphic Designer (Mảng Mỹ Phẩm)"
+      ]
+    },
+    {
+      "occupation": "Data Scientists",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.461,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "phân tích dữ liệu",
+        "data scientist"
+      ],
+      "missing_keywords": [
+        "machine learning",
+        "AI"
+      ],
+      "top_jobs": [
+        "Data Scientist",
+        "Data Scientist",
+        "Data Scientist"
+      ]
+    },
+    {
+      "occupation": "Sales Representatives",
+      "status": "PASS",
+      "job_count": 20,
+      "keyword_match_rate": 0.75,
+      "avg_similarity": 0.444,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "bán hàng",
+        "kinh doanh",
+        "sales"
+      ],
+      "missing_keywords": [
+        "trading"
+      ],
+      "top_jobs": [
+        "Sales Representative",
+        "Sales Representative (Ngành Kiến Trúc Xây Dựng)",
+        "Sales Representative"
+      ]
+    },
+    {
+      "occupation": "Civil Engineers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.338,
+      "relevance_rate_top5": 0.4,
+      "matched_keywords": [
+        "xây dựng",
+        "kỹ sư xây dựng"
+      ],
+      "missing_keywords": [
+        "civil engineer",
+        "construction"
+      ],
+      "top_jobs": [
+        "Civil Project Engineer/ Kỹ Sư Xây Dựng Dự Án",
+        "Kỹ Sư Xây Dựng",
+        "Kỹ Sư Hiệu Chuẩn (Calibration Engineer)"
+      ]
+    }
+  ],
+  "career_guidance": [
+    {
+      "occupation": "Software Developers",
+      "status": "PASS",
+      "qa_count": 3,
+      "relevance_rate": 1.0,
+      "top_questions": [
+        "How do I progress in a career as a Software Engineer?",
+        "How do I start a career as a Software Engineer?",
+        "What is the career growth path for a Software Engineer?"
+      ]
+    },
+    {
+      "occupation": "Registered Nurses",
+      "status": "PASS",
+      "qa_count": 3,
+      "relevance_rate": 1.0,
+      "top_questions": [
+        "Tell me about Career Compass.",
+        "How do I start a career as a CSR Manager?",
+        "How do I progress in a career as a CSR Manager?"
+      ]
+    },
+    {
+      "occupation": "Accountants and Auditors",
+      "status": "PASS",
+      "qa_count": 3,
+      "relevance_rate": 1.0,
+      "top_questions": [
+        "How do I progress in a career as an Account Manager?",
+        "How do I start a career as an Account Manager?",
+        "What is the career growth path for an Account Manager?"
+      ]
+    },
+    {
+      "occupation": "Mechanical Engineers",
+      "status": "PASS",
+      "qa_count": 3,
+      "relevance_rate": 1.0,
+      "top_questions": [
+        "How do I start a career as an Automation Engineer?",
+        "How do I progress in a career as an Automation Engineer?",
+        "How do I start a career as a Robotics Engineer?"
+      ]
+    },
+    {
+      "occupation": "Elementary School Teachers",
+      "status": "PASS",
+      "qa_count": 3,
+      "relevance_rate": 1.0,
+      "top_questions": [
+        "Tell me about Career Compass.",
+        "How do I start a career as an SEO Specialist?",
+        "How do I progress in a career as an SEO Specialist?"
+      ]
+    }
+  ],
+  "aggregation_quality": [
+    {
+      "occupation": "Software Developers",
+      "job_count": 20,
+      "avg_salary_vnd": 34222222,
+      "salary_reasonable": true,
+      "tech_skills_extracted": 10,
+      "soft_skills_extracted": 10,
+      "top_locations": [
+        [
+          "Hà Nội",
+          13
+        ],
+        [
+          "Hồ Chí Minh",
+          5
+        ],
+        [
+          "Hồ Chí Minh, Thừa Thiên Huế",
+          1
+        ]
+      ],
+      "top_tech_skills": [
+        [
+          "Java",
+          10
+        ],
+        [
+          "Docker",
+          8
+        ],
+        [
+          "Git",
+          8
+        ],
+        [
+          "Oracle",
+          7
+        ],
+        [
+          "MySQL",
+          7
+        ]
+      ],
+      "top_soft_skills": [
+        [
+          "Giao tiếp tiếng Anh",
+          4
+        ],
+        [
+          "Problem-solving",
+          4
+        ],
+        [
+          "Khả năng làm việc nhóm",
+          2
+        ],
+        [
+          "Teamwork",
+          2
+        ],
+        [
+          "Communication",
+          2
+        ]
+      ]
+    },
+    {
+      "occupation": "Registered Nurses",
+      "job_count": 20,
+      "avg_salary_vnd": 13687500,
+      "salary_reasonable": true,
+      "tech_skills_extracted": 10,
+      "soft_skills_extracted": 10,
+      "top_locations": [
+        [
+          "Hồ Chí Minh",
+          9
+        ],
+        [
+          "Hà Nội",
+          6
+        ],
+        [
+          "Hà Nội, Hồ Chí Minh",
+          2
+        ]
+      ],
+      "top_tech_skills": [
+        [
+          "Xây dựng quy trình PXN",
+          2
+        ],
+        [
+          "Sử dụng phần mềm Word",
+          2
+        ],
+        [
+          "Sử dụng phần mềm Excel",
+          2
+        ],
+        [
+          "Sử dụng phần mềm Powerpoint",
+          2
+        ],
+        [
+          "Kỹ năng chăm sóc người bệnh",
+          1
+        ]
+      ],
+      "top_soft_skills": [
+        [
+          "Kỹ năng giao tiếp",
+          4
+        ],
+        [
+          "Nhiệt tình",
+          3
+        ],
+        [
+          "Kỹ năng giao tiếp tốt",
+          3
+        ],
+        [
+          "Giao tiếp tốt",
+          2
+        ],
+        [
+          "Tinh thần trách nhiệm",
+          2
+        ]
+      ]
+    },
+    {
+      "occupation": "Accountants and Auditors",
+      "job_count": 20,
+      "avg_salary_vnd": 12428571,
+      "salary_reasonable": true,
+      "tech_skills_extracted": 10,
+      "soft_skills_extracted": 10,
+      "top_locations": [
+        [
+          "Hồ Chí Minh",
+          11
+        ],
+        [
+          "Hà Nội",
+          7
+        ],
+        [
+          "Tp Nha Trang",
+          1
+        ]
+      ],
+      "top_tech_skills": [
+        [
+          "Sử dụng thành thạo Word",
+          2
+        ],
+        [
+          "Excel",
+          2
+        ],
+        [
+          "Microsoft Outlook",
+          2
+        ],
+        [
+          "Phần mềm kế toán",
+          2
+        ],
+        [
+          "Thành thạo Excel",
+          2
+        ]
+      ],
+      "top_soft_skills": [
+        [
+          "Cẩn thận",
+          7
+        ],
+        [
+          "Kỹ năng giao tiếp",
+          5
+        ],
+        [
+          "Trung thực",
+          3
+        ],
+        [
+          "Sáng tạo",
+          3
+        ],
+        [
+          "Năng động",
+          2
+        ]
+      ]
+    },
+    {
+      "occupation": "Mechanical Engineers",
+      "job_count": 20,
+      "avg_salary_vnd": 19100000,
+      "salary_reasonable": true,
+      "tech_skills_extracted": 10,
+      "soft_skills_extracted": 10,
+      "top_locations": [
+        [
+          "Hồ Chí Minh",
+          8
+        ],
+        [
+          "Hà Nội",
+          6
+        ],
+        [
+          "Ninh Bình",
+          2
+        ]
+      ],
+      "top_tech_skills": [
+        [
+          "AutoCAD",
+          2
+        ],
+        [
+          "Docker",
+          2
+        ],
+        [
+          "Python",
+          2
+        ],
+        [
+          "Spark",
+          2
+        ],
+        [
+          "Java",
+          2
+        ]
+      ],
+      "top_soft_skills": [
+        [
+          "Làm việc nhóm",
+          3
+        ],
+        [
+          "Kỹ năng giao tiếp",
+          2
+        ],
+        [
+          "Project management skills",
+          2
+        ],
+        [
+          "Làm việc độc lập",
+          2
+        ],
+        [
+          "Có trách nhiệm",
+          2
+        ]
+      ]
+    },
+    {
+      "occupation": "Elementary School Teachers",
+      "job_count": 20,
+      "avg_salary_vnd": 14411764,
+      "salary_reasonable": true,
+      "tech_skills_extracted": 10,
+      "soft_skills_extracted": 10,
+      "top_locations": [
+        [
+          "Hà Nội",
+          8
+        ],
+        [
+          "Hồ Chí Minh",
+          6
+        ],
+        [
+          "Bắc Ninh",
+          2
+        ]
+      ],
+      "top_tech_skills": [
+        [
+          "Thiết kế giáo án",
+          2
+        ],
+        [
+          "Điều chỉnh lộ trình và tài liệu",
+          2
+        ],
+        [
+          "Soạn giáo án",
+          2
+        ],
+        [
+          "Strong proficiency in English, both written and verbal",
+          1
+        ],
+        [
+          "Familiarity with Cambridge English exams (Starters, Movers, Flyers, etc.)",
+          1
+        ]
+      ],
+      "top_soft_skills": [
+        [
+          "Năng động",
+          5
+        ],
+        [
+          "Tự tin giao tiếp",
+          3
+        ],
+        [
+          "Patience",
+          2
+        ],
+        [
+          "Tận tâm với học sinh và nghề dạy học",
+          2
+        ],
+        [
+          "Tinh thần trách nhiệm",
+          2
+        ]
+      ]
+    },
+    {
+      "occupation": "Marketing Managers",
+      "job_count": 20,
+      "avg_salary_vnd": 24666666,
+      "salary_reasonable": true,
+      "tech_skills_extracted": 10,
+      "soft_skills_extracted": 10,
+      "top_locations": [
+        [
+          "Hà Nội",
+          12
+        ],
+        [
+          "Hồ Chí Minh",
+          6
+        ],
+        [
+          "New York",
+          1
+        ]
+      ],
+      "top_tech_skills": [
+        [
+          "Digital Marketing",
+          4
+        ],
+        [
+          "SEO",
+          3
+        ],
+        [
+          "Facebook Ads",
+          3
+        ],
+        [
+          "SEO/SEM",
+          2
+        ],
+        [
+          "Quản Lý Dự Án",
+          2
+        ]
+      ],
+      "top_soft_skills": [
+        [
+          "Kỹ năng giao tiếp",
+          3
+        ],
+        [
+          "Kỹ năng lãnh đạo",
+          3
+        ],
+        [
+          "Communication",
+          2
+        ],
+        [
+          "Leadership",
+          2
+        ],
+        [
+          "tư duy chiến lược",
+          2
+        ]
+      ]
+    },
+    {
+      "occupation": "Graphic Designers",
+      "job_count": 20,
+      "avg_salary_vnd": 12153846,
+      "salary_reasonable": true,
+      "tech_skills_extracted": 10,
+      "soft_skills_extracted": 10,
+      "top_locations": [
+        [
+          "Hồ Chí Minh",
+          12
+        ],
+        [
+          "Quận 7",
+          4
+        ],
+        [
+          "Hà Nội",
+          2
+        ]
+      ],
+      "top_tech_skills": [
+        [
+          "Photoshop",
+          14
+        ],
+        [
+          "Illustrator",
+          8
+        ],
+        [
+          "Figma",
+          6
+        ],
+        [
+          "After Effects",
+          5
+        ],
+        [
+          "Adobe Illustrator",
+          4
+        ]
+      ],
+      "top_soft_skills": [
+        [
+          "Sáng tạo",
+          6
+        ],
+        [
+          "Làm việc nhóm",
+          4
+        ],
+        [
+          "Quản lý thời gian hiệu quả",
+          4
+        ],
+        [
+          "Khả năng làm việc độc lập và theo nhóm",
+          3
+        ],
+        [
+          "Tinh thần sáng tạo",
+          3
+        ]
+      ]
+    },
+    {
+      "occupation": "Data Scientists",
+      "job_count": 20,
+      "avg_salary_vnd": 22800000,
+      "salary_reasonable": true,
+      "tech_skills_extracted": 10,
+      "soft_skills_extracted": 10,
+      "top_locations": [
+        [
+          "Hà Nội",
+          7
+        ],
+        [
+          "San Francisco",
+          6
+        ],
+        [
+          "New York",
+          4
+        ]
+      ],
+      "top_tech_skills": [
+        [
+          "Python",
+          18
+        ],
+        [
+          "Machine Learning",
+          14
+        ],
+        [
+          "SQL",
+          13
+        ],
+        [
+          "Data Visualization",
+          11
+        ],
+        [
+          "Deep Learning",
+          3
+        ]
+      ],
+      "top_soft_skills": [
+        [
+          "Communication",
+          14
+        ],
+        [
+          "Problem-solving",
+          14
+        ],
+        [
+          "Teamwork",
+          5
+        ],
+        [
+          "Detail-focused",
+          2
+        ],
+        [
+          "Logical thinker",
+          2
+        ]
+      ]
+    },
+    {
+      "occupation": "Sales Representatives",
+      "job_count": 20,
+      "avg_salary_vnd": 18357142,
+      "salary_reasonable": true,
+      "tech_skills_extracted": 10,
+      "soft_skills_extracted": 10,
+      "top_locations": [
+        [
+          "Hồ Chí Minh",
+          7
+        ],
+        [
+          "Hà Nội",
+          6
+        ],
+        [
+          "Đồng Nai",
+          2
+        ]
+      ],
+      "top_tech_skills": [
+        [
+          "Tin học văn phòng",
+          4
+        ],
+        [
+          "Internet",
+          3
+        ],
+        [
+          "Kỹ năng máy tính thành thạo: Word, Excel, PPT",
+          2
+        ],
+        [
+          "Giao tiếp và thuyết trình tốt",
+          2
+        ],
+        [
+          "Làm việc nhóm",
+          2
+        ]
+      ],
+      "top_soft_skills": [
+        [
+          "Kỹ năng bán hàng",
+          4
+        ],
+        [
+          "Kỹ năng đàm phán",
+          3
+        ],
+        [
+          "Giải quyết vấn đề",
+          3
+        ],
+        [
+          "Tinh thần cầu tiến",
+          3
+        ],
+        [
+          "Organized",
+          3
+        ]
+      ]
+    },
+    {
+      "occupation": "Civil Engineers",
+      "job_count": 20,
+      "avg_salary_vnd": 18636363,
+      "salary_reasonable": true,
+      "tech_skills_extracted": 10,
+      "soft_skills_extracted": 10,
+      "top_locations": [
+        [
+          "Hồ Chí Minh",
+          7
+        ],
+        [
+          "Hà Nội",
+          7
+        ],
+        [
+          "Cầu Giấy",
+          2
+        ]
+      ],
+      "top_tech_skills": [
+        [
+          "Azure",
+          3
+        ],
+        [
+          "Jenkins",
+          2
+        ],
+        [
+          "GitLab CI",
+          2
+        ],
+        [
+          "Linux",
+          2
+        ],
+        [
+          "Docker",
+          2
+        ]
+      ],
+      "top_soft_skills": [
+        [
+          "Làm việc nhóm",
+          3
+        ],
+        [
+          "Giải quyết vấn đề",
+          2
+        ],
+        [
+          "Quản lý thời gian",
+          2
+        ],
+        [
+          "Ability to work with tight deadlines",
+          2
+        ],
+        [
+          "Good problem-solving skills",
+          2
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "occupation_pass_rate": "3/10",
+    "guidance_pass_rate": "5/5",
+    "salary_reasonable_rate": "10/10",
+    "overall_score": "18/25 (72%)"
+  }
+}

@@ -1,12 +1,16 @@
 """
-Embedding utilities for RAG using TF-IDF (Term Frequency - Inverse Document Frequency).
+Embedding utilities for RAG using neural sentence transformers.
 
-This approach works without PyTorch/ONNX, providing fast keyword-based similarity matching.
-While less accurate than neural embeddings, it's effective for job title/description matching
-especially when texts share common keywords (e.g., "Python", "Developer", "React").
+Uses AITeamVN/Vietnamese_Embedding (fine-tuned from BAAI/bge-m3) for high-quality
+Vietnamese + English semantic matching. This model achieves 0.818 MRR@10 on Vietnamese
+retrieval tasks, significantly outperforming general multilingual models.
 
-Note: This can be UPGRADED to neural embeddings (multilingual-e5-large) later when
-the PyTorch DLL issue is resolved on this system.
+Hardware requirements:
+- VRAM: ~2GB (optional, falls back to CPU)
+- RAM: ~4GB for model + embeddings
+- Your hardware (8GB VRAM, 32GB RAM) is more than sufficient.
+
+Fallback: TF-IDF is still available via TFIDFEmbedder if neural models fail to load.
 """
 
 import json
@@ -19,6 +23,172 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 logger = logging.getLogger(__name__)
+
+# Default neural embedding model
+NEURAL_MODEL = "AITeamVN/Vietnamese_Embedding"
+NEURAL_DIMENSION = 1024
+
+
+class NeuralEmbedder:
+    """
+    Handles text embedding using sentence transformers (neural embeddings).
+
+    Uses AITeamVN/Vietnamese_Embedding for superior Vietnamese + English
+    semantic matching quality.
+    """
+
+    def __init__(self, model_name: str = NEURAL_MODEL, device: str = None):
+        """
+        Initialize neural embedder.
+
+        Args:
+            model_name: HuggingFace model name
+            device: 'cuda', 'cpu', or None (auto-detect)
+        """
+        from sentence_transformers import SentenceTransformer
+
+        if device is None:
+            # Auto-detect: prefer CUDA if available, fallback to CPU
+            try:
+                import torch
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+            except ImportError:
+                device = "cpu"
+
+        self.device = device
+        self.dimension = NEURAL_DIMENSION
+        self.model_name = model_name
+
+        logger.info(f"Loading neural embedding model: {model_name}")
+        logger.info(f"Device: {device}")
+
+        self.model = SentenceTransformer(model_name, device=device)
+        logger.info(f"Neural embedder loaded successfully (dim={self.dimension})")
+
+    def encode_texts(self, texts: list[str], batch_size: int = 32) -> np.ndarray:
+        """
+        Transform texts to embeddings using neural model.
+
+        Args:
+            texts: List of texts to embed
+            batch_size: Batch size for encoding (larger = faster, more memory)
+
+        Returns:
+            Numpy array of embeddings
+        """
+        logger.info(f"Encoding {len(texts)} texts with neural embedder (batch_size={batch_size})...")
+
+        embeddings = self.model.encode(
+            texts,
+            batch_size=batch_size,
+            show_progress_bar=True,
+            convert_to_numpy=True,
+            normalize_embeddings=True,  # L2 normalize for cosine similarity
+        )
+
+        logger.info(f"Neural embeddings created: shape={embeddings.shape}")
+        return embeddings.astype(np.float32)
+
+    def encode_query(self, text: str) -> np.ndarray:
+        """
+        Encode single query text.
+
+        Args:
+            text: Query string
+
+        Returns:
+            Embedding vector
+        """
+        embedding = self.model.encode(
+            [text],
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+        )
+        return embedding[0].astype(np.float32)
+
+    @staticmethod
+    def build_faiss_index(embeddings: np.ndarray) -> faiss.IndexFlatIP:
+        """
+        Build FAISS index for cosine similarity.
+
+        Args:
+            embeddings: Numpy array of embeddings (should already be L2 normalized)
+
+        Returns:
+            FAISS index ready for search
+        """
+        logger.info(f"Building FAISS index for {len(embeddings)} embeddings...")
+
+        # Embeddings are already L2 normalized from the model
+        dimension = embeddings.shape[1]
+        index = faiss.IndexFlatIP(dimension)
+        index.add(embeddings.astype("float32"))
+
+        logger.info(f"FAISS index built successfully. Size: {index.ntotal}")
+        return index
+
+    @staticmethod
+    def save_faiss_index(index: faiss.IndexFlatIP, path: str | Path):
+        """Save FAISS index to disk."""
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        faiss.write_index(index, str(path))
+        logger.info(f"FAISS index saved to {path}")
+
+    @staticmethod
+    def load_faiss_index(path: str | Path) -> faiss.IndexFlatIP:
+        """Load FAISS index from disk."""
+        path = Path(path)
+        if not path.exists():
+            raise FileNotFoundError(f"FAISS index not found: {path}")
+        index = faiss.read_index(str(path))
+        logger.info(f"FAISS index loaded from {path}. Size: {index.ntotal}")
+        return index
+
+    def save_model_config(self, path: str | Path):
+        """Save model configuration for later loading."""
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        config = {
+            "model_name": self.model_name,
+            "dimension": self.dimension,
+            "device": self.device,
+            "embedding_type": "neural",
+        }
+
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(config, f, ensure_ascii=False, indent=2)
+
+        logger.info(f"Model config saved to {path}")
+
+    @classmethod
+    def load_model_config(cls, path: str | Path) -> dict:
+        """Load model configuration."""
+        path = Path(path)
+        if not path.exists():
+            raise FileNotFoundError(f"Model config not found: {path}")
+
+        with open(path, "r", encoding="utf-8") as f:
+            config = json.load(f)
+
+        logger.info(f"Model config loaded from {path}")
+        return config
+
+    def search_index(
+        self,
+        index: faiss.IndexFlatIP,
+        query_embedding: np.ndarray,
+        top_k: int = 10
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Search FAISS index for similar vectors."""
+        # Query embedding is already L2 normalized
+        scores, indices = index.search(
+            query_embedding.reshape(1, -1).astype("float32"),
+            top_k
+        )
+
+        return scores[0], indices[0]
 
 
 class TFIDFEmbedder:

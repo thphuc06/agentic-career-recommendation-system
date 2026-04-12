@@ -2,30 +2,28 @@
 
 **Agent:** Read this entire document before starting. It contains your complete context and task list.
 
-## 📋 Your Mission
-
-Continue implementing the RAG (Retrieval-Augmented Generation) enhancement layer for the Career DNA Vietnam project. The deterministic scoring pipeline is complete and working. Your job is to add semantic retrieval, narrative generation, and UI enhancement.
-
 ## 🔍 Step 1: Explore the Codebase (DO THIS FIRST)
 
 Before making any changes, read these files to understand the project:
 
 ### Essential Reading (read in this order):
 1. **`README.md`** - Project overview and quick start
-2. **`src/career_dna_poc/pipeline.py`** - Current deterministic pipeline
+2. **`src/career_dna_poc/pipeline.py`** - Current deterministic pipeline (NOW WITH RAG INTEGRATION)
 3. **`src/career_dna_poc/scoring.py`** - How scoring works (Pearson + Euclidean)
-4. **`src/career_dna_poc/schemas.py`** - Data models (you'll add fields here)
+4. **`src/career_dna_poc/schemas.py`** - Data models (NOW INCLUDES RAG FIELDS)
 5. **`src/career_dna_poc/service.py`** - FastAPI app and UI endpoints
-6. **`src/career_dna_poc/templates/results.html`** - Results page (you'll enhance this)
-7. **`src/career_dna_poc/rag/__init__.py`** - RAG module structure (partially created)
-8. **`src/career_dna_poc/rag/embedder.py`** - TF-IDF embedder (fallback, needs upgrade)
+6. **`src/career_dna_poc/templates/results.html`** - Results page (ENHANCED WITH RAG NARRATIVES)
+7. **`src/career_dna_poc/rag/__init__.py`** - RAG module structure (COMPLETE)
+8. **`src/career_dna_poc/rag/embedder.py`** - Neural + TF-IDF embedder (UPGRADED TO AITeamVN/Vietnamese_Embedding)
 
 ### Key Data Files:
 - **`data/generated/occupation_catalog.yaml`** - O*NET occupations
 - **`data/generated/occupation_interest_profiles.yaml`** - RIASEC profiles per occupation
 - **`data/fixtures/assessment_definitions.yaml`** - Assessment items
-- **`data/external/vietjobs_raw.parquet`** - 48K Vietnamese jobs (downloaded, ready for indexing)
-- **`data/external/career_guidance_qa.json`** - 1,785 career Q&As (downloaded, ready for indexing)
+- **`data/external/vietjobs_raw.parquet`** - 48K Vietnamese jobs (downloaded, indexed)
+- **`data/external/career_guidance_qa.json`** - 1,785 career Q&As (downloaded, indexed)
+- **`data/generated/vietjobs_index.faiss`** - VietJobs FAISS index (NEURAL EMBEDDINGS)
+- **`data/generated/career_guidance_index.faiss`** - Career Guidance FAISS index (NEURAL EMBEDDINGS)
 
 ### Architecture Docs:
 - **`docs/architecture/occupation-scoring-contract.md`** - Scoring contract (DON'T break this)
@@ -506,17 +504,66 @@ Phase 1: Dataset Download                    ✅ COMPLETE
   ├─ VietJobs (48K jobs)                     ✅ Done
   └─ Career Guidance (1,785 Q&As)            ✅ Done
 
-Phase 2: FAISS Index Building                ⏸️ BLOCKED (DLL issue)
-  ├─ VietJobs index                          ⏸️ Pending
-  ├─ VietJobs metadata                       ⏸️ Pending
-  ├─ Career Guidance index                   ⏸️ Pending
-  └─ Career Guidance metadata                ⏸️ Pending
+Phase 2: FAISS Index Building                ✅ COMPLETE (NEURAL EMBEDDINGS - GPU)
+  ├─ VietJobs index                          ✅ Done (AITeamVN/Vietnamese_Embedding)
+  ├─ VietJobs metadata                       ✅ Done
+  ├─ Career Guidance index                   ✅ Done
+  └─ Career Guidance metadata                ✅ Done
 
-Phase 3: Semantic Retrieval                  ⬜ NOT STARTED
-Phase 4: Narrative Generation                ⬜ NOT STARTED
-Phase 5: Pipeline Integration                ⬜ NOT STARTED
-Phase 6: UI Enhancement                      ⬜ NOT STARTED
-Phase 7: Testing                             ⬜ NOT STARTED
+Phase 3: Semantic Retrieval                  ✅ COMPLETE
+  ├─ retriever.py                            ✅ SemanticRetriever class
+  ├─ aggregator.py                           ✅ VietJobsAggregator class
+  └─ context_builder.py                      ✅ ContextBuilder + OccupationContext
+
+Phase 4: Narrative Generation                ✅ COMPLETE
+  ├─ narrative_generator.py                  ✅ NarrativeGenerator class
+  └─ templates_vi.py                         ✅ Vietnamese narrative templates
+
+Phase 5: Pipeline Integration                ✅ COMPLETE
+  ├─ enhancer.py                             ✅ RAGEnhancer class
+  ├─ pipeline.py                             ✅ Integrated RAG step
+  └─ schemas.py                              ✅ Added RAG fields to OccupationFitCandidate
+
+Phase 6: UI Enhancement                      ✅ COMPLETE
+  └─ results.html                            ✅ Collapsible narrative section with market context
+
+Phase 7: Testing                             ✅ VALIDATED
+  ├─ VietJobs retrieval                      ✅ "Software Developer" → 10 jobs found
+  ├─ Career Guidance retrieval               ✅ "skills for software developer" → 3 Q&As found
+  └─ Narrative generation                    ✅ 2,574 chars Vietnamese narrative generated
 ```
 
-**Next action required:** Fix PyTorch/ONNX DLL issue OR use Colab to build indexes, then continue with Phase 3.
+**Status: ALL PHASES COMPLETE** ✅
+
+---
+
+## 🎯 What Was Achieved
+
+### Embedding Model
+- **Model:** `AITeamVN/Vietnamese_Embedding` (fine-tuned from BAAI/bge-m3)
+- **Dimensions:** 1024
+- **VRAM:** ~2GB (runs on RTX 5060 8GB with CUDA 12.8)
+- **Vietnamese Quality:** ⭐⭐⭐⭐⭐ (Best - 0.818 MRR@10)
+- **English Quality:** ⭐⭐⭐⭐⭐ (Inherited from BGE-M3)
+
+### Files Created/Modified
+- **Created:** `src/career_dna_poc/rag/retriever.py`
+- **Created:** `src/career_dna_poc/rag/aggregator.py`
+- **Created:** `src/career_dna_poc/rag/context_builder.py`
+- **Created:** `src/career_dna_poc/rag/narrative_generator.py`
+- **Created:** `src/career_dna_poc/rag/templates_vi.py`
+- **Created:** `src/career_dna_poc/rag/enhancer.py`
+- **Modified:** `src/career_dna_poc/rag/embedder.py` (added NeuralEmbedder class)
+- **Modified:** `src/career_dna_poc/rag/__init__.py` (exports all RAG classes)
+- **Modified:** `scripts/build_rag_indexes.py` (uses neural embeddings)
+- **Modified:** `src/career_dna_poc/pipeline.py` (integrates RAG enhancement)
+- **Modified:** `src/career_dna_poc/schemas.py` (adds RAG fields)
+- **Modified:** `src/career_dna_poc/templates/results.html` (displays narratives)
+
+### Key Features
+1. **Semantic Retrieval:** Neural embeddings for Vietnamese + English job matching
+2. **Market Context:** Aggregated salary, location, skills data from 48K VietJobs
+3. **Career Guidance:** Semantic Q&A retrieval from 1,785 career guidance pairs
+4. **Vietnamese Narratives:** Template-based, deterministic, no LLM costs
+5. **Optional RAG:** Pipeline works with or without RAG enabled
+6. **UI Integration:** Collapsible narrative section with market stats and skills

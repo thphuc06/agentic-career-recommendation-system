@@ -1,0 +1,527 @@
+{
+  "old_approach": [
+    {
+      "occupation": "Software Developers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.393,
+      "relevance_rate_top5": 0.8,
+      "matched_keywords": [
+        "engineer",
+        "developer"
+      ],
+      "missing_keywords": [
+        "software",
+        "programmer"
+      ],
+      "top_jobs": [
+        "Lập Trình Viên. Net",
+        "Senior Java Developer",
+        "Frontend Developer (.Net, Html, Css, JavaScript)"
+      ]
+    },
+    {
+      "occupation": "Registered Nurses",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.335,
+      "relevance_rate_top5": 0.2,
+      "matched_keywords": [
+        "y tá",
+        "điều dưỡng"
+      ],
+      "missing_keywords": [
+        "nurse",
+        "bệnh viện"
+      ],
+      "top_jobs": [
+        "Nữ Hộ Sinh (Fulltime/ Parttime)",
+        "Nhân Viên Đặt Lịch Hẹn",
+        "Điều Dưỡng Viên"
+      ]
+    },
+    {
+      "occupation": "Accountants and Auditors",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.356,
+      "relevance_rate_top5": 0.8,
+      "matched_keywords": [
+        "kế toán",
+        "accountant"
+      ],
+      "missing_keywords": [
+        "audit",
+        "kiểm toán"
+      ],
+      "top_jobs": [
+        "Trưởng Nhóm Tư Vấn Kế Toán Và Thuế",
+        "Kế Toán Kiêm Admin (Mới Ra Trường)",
+        "Kế Toán Vị Trí Payable Accountant"
+      ]
+    },
+    {
+      "occupation": "Mechanical Engineers",
+      "status": "PASS",
+      "job_count": 20,
+      "keyword_match_rate": 1.0,
+      "avg_similarity": 0.343,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "cơ khí",
+        "engineer",
+        "mechanical",
+        "kỹ sư"
+      ],
+      "missing_keywords": [],
+      "top_jobs": [
+        "Sales Engineer Manager",
+        "Kỹ Sư Cơ Khí/ Mechanical Engineer",
+        "Hardware Design Engineer"
+      ]
+    },
+    {
+      "occupation": "Elementary School Teachers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.38,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "teacher",
+        "giáo viên"
+      ],
+      "missing_keywords": [
+        "giảng dạy",
+        "sư phạm"
+      ],
+      "top_jobs": [
+        "English Teacher For Kindergarten Kids (Fulltime)",
+        "Giáo Viên STEM - Song Ngữ",
+        "Giáo Viên Vật Lý (Physics Teacher) Bằng Tiếng Anh"
+      ]
+    },
+    {
+      "occupation": "Marketing Managers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.25,
+      "avg_similarity": 0.48,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "marketing"
+      ],
+      "missing_keywords": [
+        "tiếp thị",
+        "quảng cáo",
+        "digital marketing"
+      ],
+      "top_jobs": [
+        "Marketing Manager",
+        "Marketing Manager",
+        "Manager Marketing"
+      ]
+    },
+    {
+      "occupation": "Graphic Designers",
+      "status": "PASS",
+      "job_count": 20,
+      "keyword_match_rate": 0.8,
+      "avg_similarity": 0.431,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "design",
+        "designer",
+        "graphic",
+        "thiết kế"
+      ],
+      "missing_keywords": [
+        "UI/UX"
+      ],
+      "top_jobs": [
+        "Graphic Designer (Senior) - Ngành Mỹ Phẩm",
+        "Nhân Viên Thiết Kế Graphic Designer",
+        "Graphic Designer (Mảng Mỹ Phẩm)"
+      ]
+    },
+    {
+      "occupation": "Data Scientists",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.461,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "phân tích dữ liệu",
+        "data scientist"
+      ],
+      "missing_keywords": [
+        "machine learning",
+        "AI"
+      ],
+      "top_jobs": [
+        "Data Scientist",
+        "Data Scientist",
+        "Data Scientist"
+      ]
+    },
+    {
+      "occupation": "Sales Representatives",
+      "status": "PASS",
+      "job_count": 20,
+      "keyword_match_rate": 0.75,
+      "avg_similarity": 0.444,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "bán hàng",
+        "sales",
+        "kinh doanh"
+      ],
+      "missing_keywords": [
+        "trading"
+      ],
+      "top_jobs": [
+        "Sales Representative",
+        "Sales Representative (Ngành Kiến Trúc Xây Dựng)",
+        "Sales Representative"
+      ]
+    },
+    {
+      "occupation": "Civil Engineers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.338,
+      "relevance_rate_top5": 0.4,
+      "matched_keywords": [
+        "kỹ sư xây dựng",
+        "xây dựng"
+      ],
+      "missing_keywords": [
+        "civil engineer",
+        "construction"
+      ],
+      "top_jobs": [
+        "Civil Project Engineer/ Kỹ Sư Xây Dựng Dự Án",
+        "Kỹ Sư Xây Dựng",
+        "Kỹ Sư Hiệu Chuẩn (Calibration Engineer)"
+      ]
+    }
+  ],
+  "new_approach": [
+    {
+      "occupation": "Software Developers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.0,
+      "avg_similarity": 0.556,
+      "relevance_rate_top5": 0.0,
+      "matched_keywords": [],
+      "missing_keywords": [
+        "developer",
+        "software",
+        "programmer",
+        "engineer"
+      ],
+      "top_jobs": [
+        "Lập Trình Viên. Net",
+        "Trưởng nhóm công nghệ",
+        "Nhân Viên IT / IT Helpdesk/ IT Support"
+      ]
+    },
+    {
+      "occupation": "Registered Nurses",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.25,
+      "avg_similarity": 0.508,
+      "relevance_rate_top5": 0.0,
+      "matched_keywords": [
+        "điều dưỡng"
+      ],
+      "missing_keywords": [
+        "y tá",
+        "nurse",
+        "bệnh viện"
+      ],
+      "top_jobs": [
+        "Chăm Sóc Khách Hàng/Hỗ Trợ Triển Khai Phần Mềm",
+        "Nhân Viên Kinh Doanh Có Khả Năng Thuyết Trình",
+        "Quản Lý Thẩm Mỹ Viện / Spa"
+      ]
+    },
+    {
+      "occupation": "Accountants and Auditors",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.25,
+      "avg_similarity": 0.483,
+      "relevance_rate_top5": 0.0,
+      "matched_keywords": [
+        "kế toán"
+      ],
+      "missing_keywords": [
+        "accountant",
+        "audit",
+        "kiểm toán"
+      ],
+      "top_jobs": [
+        "Data Analyst",
+        "Nó hỗ trợ bảo mật đám mây",
+        "Business Intelligence Expert"
+      ]
+    },
+    {
+      "occupation": "Mechanical Engineers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.519,
+      "relevance_rate_top5": 0.8,
+      "matched_keywords": [
+        "cơ khí",
+        "kỹ sư"
+      ],
+      "missing_keywords": [
+        "mechanical",
+        "engineer"
+      ],
+      "top_jobs": [
+        "Kỹ Sư Cơ Khí - Tự Động Hóa",
+        "Kỹ Sư Thiết Kế Cơ Khí - Máy Tự Động Hóa",
+        "Nhân Viên Kỹ Thuật"
+      ]
+    },
+    {
+      "occupation": "Elementary School Teachers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.38,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "teacher",
+        "giáo viên"
+      ],
+      "missing_keywords": [
+        "giảng dạy",
+        "sư phạm"
+      ],
+      "top_jobs": [
+        "English Teacher For Kindergarten Kids (Fulltime)",
+        "Giáo Viên STEM - Song Ngữ",
+        "Giáo Viên Vật Lý (Physics Teacher) Bằng Tiếng Anh"
+      ]
+    },
+    {
+      "occupation": "Marketing Managers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.584,
+      "relevance_rate_top5": 0.2,
+      "matched_keywords": [
+        "tiếp thị",
+        "marketing"
+      ],
+      "missing_keywords": [
+        "quảng cáo",
+        "digital marketing"
+      ],
+      "top_jobs": [
+        "Lãnh đạo nghiên cứu và phát triển",
+        "Trưởng Phòng Marketing",
+        "Trường Phòng Kinh Doanh"
+      ]
+    },
+    {
+      "occupation": "Graphic Designers",
+      "status": "PASS",
+      "job_count": 20,
+      "keyword_match_rate": 0.8,
+      "avg_similarity": 0.531,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "design",
+        "designer",
+        "graphic",
+        "thiết kế"
+      ],
+      "missing_keywords": [
+        "UI/UX"
+      ],
+      "top_jobs": [
+        "Thiết Kế Đồ Họa - Graphic Designer",
+        "Nhân Viên Marketing Design",
+        "Chuyên Viên Thiết Kế Đồ Họa"
+      ]
+    },
+    {
+      "occupation": "Data Scientists",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.75,
+      "avg_similarity": 0.498,
+      "relevance_rate_top5": 0.6,
+      "matched_keywords": [
+        "phân tích dữ liệu",
+        "data scientist",
+        "AI"
+      ],
+      "missing_keywords": [
+        "machine learning"
+      ],
+      "top_jobs": [
+        "Data Analyst",
+        "Data Scientist",
+        "Nhà phân tích dữ liệu (cao cấp)"
+      ]
+    },
+    {
+      "occupation": "Sales Representatives",
+      "status": "PASS",
+      "job_count": 20,
+      "keyword_match_rate": 0.75,
+      "avg_similarity": 0.444,
+      "relevance_rate_top5": 1.0,
+      "matched_keywords": [
+        "bán hàng",
+        "sales",
+        "kinh doanh"
+      ],
+      "missing_keywords": [
+        "trading"
+      ],
+      "top_jobs": [
+        "Sales Representative",
+        "Sales Representative (Ngành Kiến Trúc Xây Dựng)",
+        "Sales Representative"
+      ]
+    },
+    {
+      "occupation": "Civil Engineers",
+      "status": "WARN",
+      "job_count": 20,
+      "keyword_match_rate": 0.5,
+      "avg_similarity": 0.471,
+      "relevance_rate_top5": 0.8,
+      "matched_keywords": [
+        "kỹ sư xây dựng",
+        "xây dựng"
+      ],
+      "missing_keywords": [
+        "civil engineer",
+        "construction"
+      ],
+      "top_jobs": [
+        "Kỹ Sư Xây Dựng Dân Dụng",
+        "Kỹ Sư Kinh Tế Xây Dựng",
+        "Kỹ Sư Xây Dựng (Giám Sát Hiện Trường/ Qs/ Qc) - Hỗ Trợ Chi Phí Ăn Ở"
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "occupation": "Software Developers",
+      "old_kw": 0.5,
+      "new_kw": 0.0,
+      "kw_delta": -0.5,
+      "old_rel": 0.8,
+      "new_rel": 0.0,
+      "rel_delta": -0.8
+    },
+    {
+      "occupation": "Registered Nurses",
+      "old_kw": 0.5,
+      "new_kw": 0.25,
+      "kw_delta": -0.25,
+      "old_rel": 0.2,
+      "new_rel": 0.0,
+      "rel_delta": -0.2
+    },
+    {
+      "occupation": "Accountants and Auditors",
+      "old_kw": 0.5,
+      "new_kw": 0.25,
+      "kw_delta": -0.25,
+      "old_rel": 0.8,
+      "new_rel": 0.0,
+      "rel_delta": -0.8
+    },
+    {
+      "occupation": "Mechanical Engineers",
+      "old_kw": 1.0,
+      "new_kw": 0.5,
+      "kw_delta": -0.5,
+      "old_rel": 1.0,
+      "new_rel": 0.8,
+      "rel_delta": -0.19999999999999996
+    },
+    {
+      "occupation": "Elementary School Teachers",
+      "old_kw": 0.5,
+      "new_kw": 0.5,
+      "kw_delta": 0.0,
+      "old_rel": 1.0,
+      "new_rel": 1.0,
+      "rel_delta": 0.0
+    },
+    {
+      "occupation": "Marketing Managers",
+      "old_kw": 0.25,
+      "new_kw": 0.5,
+      "kw_delta": 0.25,
+      "old_rel": 1.0,
+      "new_rel": 0.2,
+      "rel_delta": -0.8
+    },
+    {
+      "occupation": "Graphic Designers",
+      "old_kw": 0.8,
+      "new_kw": 0.8,
+      "kw_delta": 0.0,
+      "old_rel": 1.0,
+      "new_rel": 1.0,
+      "rel_delta": 0.0
+    },
+    {
+      "occupation": "Data Scientists",
+      "old_kw": 0.5,
+      "new_kw": 0.75,
+      "kw_delta": 0.25,
+      "old_rel": 1.0,
+      "new_rel": 0.6,
+      "rel_delta": -0.4
+    },
+    {
+      "occupation": "Sales Representatives",
+      "old_kw": 0.75,
+      "new_kw": 0.75,
+      "kw_delta": 0.0,
+      "old_rel": 1.0,
+      "new_rel": 1.0,
+      "rel_delta": 0.0
+    },
+    {
+      "occupation": "Civil Engineers",
+      "old_kw": 0.5,
+      "new_kw": 0.5,
+      "kw_delta": 0.0,
+      "old_rel": 0.4,
+      "new_rel": 0.8,
+      "rel_delta": 0.4
+    }
+  ],
+  "summary": {
+    "old_avg_keyword_match": 0.58,
+    "new_avg_keyword_match": 0.48,
+    "old_avg_relevance": 0.82,
+    "new_avg_relevance": 0.54,
+    "improved_count": 2,
+    "degraded_count": 4,
+    "same_count": 4
+  }
+}

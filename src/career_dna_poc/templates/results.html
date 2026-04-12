@@ -14,8 +14,8 @@
                 <span class="lang-en" style="display:none;">Assessment Results</span>
             </h1>
             <p class="subtitle">
-                <span class="lang-vi">Gợi ý nghề nghiệp hàng đầu cho bạn</span>
-                <span class="lang-en" style="display:none;">Top career matches for you</span>
+                <span class="lang-vi">Những lựa chọn nghề nghiệp phù hợp nhất với hồ sơ hiện tại của bạn</span>
+                <span class="lang-en" style="display:none;">The strongest career directions for your current profile</span>
             </p>
             <div class="lang-selector">
                 <button type="button" class="lang-btn active" data-lang="vi" onclick="setLanguage('vi')">Tiếng Việt</button>
@@ -24,98 +24,284 @@
         </div>
     </header>
 
-    <main class="container">
-        {% if draft.narrative %}
-        <section class="narrative-section">
-            <h2>
-                <span class="lang-vi">Tổng quan</span>
-                <span class="lang-en" style="display:none;">Overview</span>
-            </h2>
-            <p class="narrative-text">{{ draft.narrative }}</p>
-        </section>
-        {% endif %}
+    {% set spotlight = candidates[0] if candidates else None %}
 
-        <section class="scores-summary">
+    <main class="container">
+        {% if draft.deterministic_snapshot.scores %}
+        <section class="scores-card">
             <h2>
-                <span class="lang-vi">Điểm số của bạn</span>
-                <span class="lang-en" style="display:none;">Your Scores</span>
+                <span class="lang-vi">Hồ sơ của bạn</span>
+                <span class="lang-en" style="display:none;">Your profile</span>
             </h2>
-            <div class="scores-grid">
+            <div class="scores-grid-compact">
                 {% for score in draft.deterministic_snapshot.scores %}
-                <div class="score-card">
-                    <span class="score-label">{{ score.dimension }}</span>
-                    <span class="score-value">{{ "%.0f"|format(score.normalized_score * 100) }}%</span>
-                    <div class="score-bar">
-                        <div class="score-fill" style="width: {{ score.normalized_score * 100 }}%;"></div>
-                    </div>
+                <div class="score-pill">
+                    <span class="score-pill-label">{{ score.dimension }}</span>
+                    <span class="score-pill-value">{{ "%.0f"|format(score.normalized_score * 100) }}%</span>
                 </div>
                 {% endfor %}
             </div>
-            <p class="completeness">
-                <span class="lang-vi">Hoàn thành: {{ "%.0f"|format(draft.deterministic_snapshot.completeness * 100) }}%</span>
+            <p class="completeness-note">
+                <span class="lang-vi">Mức độ hoàn thành: {{ "%.0f"|format(draft.deterministic_snapshot.completeness * 100) }}%</span>
                 <span class="lang-en" style="display:none;">Completeness: {{ "%.0f"|format(draft.deterministic_snapshot.completeness * 100) }}%</span>
             </p>
         </section>
+        {% endif %}
+
+        {% if spotlight %}
+        <section class="spotlight-card">
+            <div class="spotlight-copy">
+                <span class="eyebrow">
+                    <span class="lang-vi">Kết quả nổi bật</span>
+                    <span class="lang-en" style="display:none;">Top match spotlight</span>
+                </span>
+                <h2>{{ spotlight.title }}</h2>
+                <p class="spotlight-description">{{ spotlight.description }}</p>
+                <div class="spotlight-metrics">
+                    <div class="spotlight-metric">
+                        <span class="spotlight-metric-value">{{ "%.0f"|format(spotlight.overall_score * 100) }}%</span>
+                        <span class="spotlight-metric-label">Overall</span>
+                    </div>
+                    <div class="spotlight-metric">
+                        <span class="spotlight-metric-value">{{ "%.0f"|format(spotlight.interest_fit * 100) }}%</span>
+                        <span class="spotlight-metric-label">Interest</span>
+                    </div>
+                    <div class="spotlight-metric">
+                        <span class="spotlight-metric-value">{{ "%.0f"|format(spotlight.work_fit * 100) }}%</span>
+                        <span class="spotlight-metric-label">Work fit</span>
+                    </div>
+                    <div class="spotlight-metric">
+                        <span class="spotlight-metric-value">{{ "%.0f"|format(spotlight.market_fit * 100) }}%</span>
+                        <span class="spotlight-metric-label">Market</span>
+                    </div>
+                </div>
+            </div>
+            <div class="spotlight-panel">
+                <div class="spotlight-rank">#1</div>
+                <p class="spotlight-note">
+                    <span class="lang-vi">Lựa chọn này dẫn đầu về mức độ phù hợp tổng thể giữa sở thích, phong cách làm việc và tín hiệu thị trường hiện có.</span>
+                    <span class="lang-en" style="display:none;">This match leads on overall alignment across interests, work style, and available market signals.</span>
+                </p>
+            </div>
+        </section>
+        {% endif %}
 
         <section class="results-section">
-            <h2>
-                <span class="lang-vi">Top {{ top_k }} Nghề nghiệp phù hợp</span>
-                <span class="lang-en" style="display:none;">Top {{ top_k }} Career Matches</span>
+            <h2 class="results-title">
+                <span class="lang-vi">Top {{ top_k }} nghề nghiệp phù hợp</span>
+                <span class="lang-en" style="display:none;">Top {{ top_k }} career matches</span>
             </h2>
 
             {% if not candidates %}
-            <p class="no-results">
-                <span class="lang-vi">Không tìm thấy nghề nghiệp phù hợp. Vui lòng thử lại.</span>
-                <span class="lang-en" style="display:none;">No suitable careers found. Please try again.</span>
-            </p>
+            <div class="empty-state">
+                <p>
+                    <span class="lang-vi">Không tìm thấy nghề nghiệp phù hợp. Vui lòng thử lại.</span>
+                    <span class="lang-en" style="display:none;">No suitable careers found. Please try again.</span>
+                </p>
+            </div>
             {% else %}
             <div class="candidate-list">
                 {% for candidate in candidates %}
-                <div class="candidate-card">
-                    <div class="candidate-rank">#{{ loop.index }}</div>
-                    <div class="candidate-info">
-                        <h3 class="candidate-title">{{ candidate.title }}</h3>
-                        <p class="candidate-desc">{{ candidate.description }}</p>
-                        <p class="candidate-code">O*NET: {{ candidate.onet_soc_code }}</p>
+                <div class="candidate-card" data-rank="{{ loop.index }}">
+                    <div class="card-header">
+                        <div class="rank-badge">#{{ loop.index }}</div>
+                        <div class="card-title-area">
+                            <h3 class="candidate-title">{{ candidate.title }}</h3>
+                            <p class="candidate-code">O*NET: {{ candidate.onet_soc_code }}</p>
+                        </div>
                     </div>
-                    <div class="candidate-scores">
-                        <div class="score-row">
-                            <span class="score-label-small">
+
+                    <p class="candidate-desc">{{ candidate.description }}</p>
+
+                    <div class="candidate-meta-pills">
+                        <span class="candidate-meta-pill">Overall {{ "%.0f"|format(candidate.overall_score * 100) }}%</span>
+                        <span class="candidate-meta-pill">Interest {{ "%.0f"|format(candidate.interest_fit * 100) }}%</span>
+                        <span class="candidate-meta-pill">Work {{ "%.0f"|format(candidate.work_fit * 100) }}%</span>
+                        <span class="candidate-meta-pill">Market {{ "%.0f"|format(candidate.market_fit * 100) }}%</span>
+                    </div>
+
+                    <div class="score-breakdown">
+                        <div class="score-breakdown-item">
+                            <div class="score-breakdown-label">
                                 <span class="lang-vi">Sở thích</span>
                                 <span class="lang-en" style="display:none;">Interest</span>
-                            </span>
-                            <span class="score-value-small">{{ "%.0f"|format(candidate.interest_fit * 100) }}%</span>
+                            </div>
+                            <div class="score-breakdown-bar">
+                                <div class="score-breakdown-fill" style="width: {{ candidate.interest_fit * 100 }}%;"></div>
+                            </div>
+                            <div class="score-breakdown-value">{{ "%.0f"|format(candidate.interest_fit * 100) }}%</div>
                         </div>
-                        <div class="score-row">
-                            <span class="score-label-small">
+                        <div class="score-breakdown-item">
+                            <div class="score-breakdown-label">
                                 <span class="lang-vi">Phù hợp</span>
-                                <span class="lang-en" style="display:none;">Work Fit</span>
-                            </span>
-                            <span class="score-value-small">{{ "%.0f"|format(candidate.work_fit * 100) }}%</span>
+                                <span class="lang-en" style="display:none;">Work fit</span>
+                            </div>
+                            <div class="score-breakdown-bar">
+                                <div class="score-breakdown-fill" style="width: {{ candidate.work_fit * 100 }}%;"></div>
+                            </div>
+                            <div class="score-breakdown-value">{{ "%.0f"|format(candidate.work_fit * 100) }}%</div>
                         </div>
-                        <div class="score-row">
-                            <span class="score-label-small">
+                        <div class="score-breakdown-item">
+                            <div class="score-breakdown-label">
                                 <span class="lang-vi">Thị trường</span>
                                 <span class="lang-en" style="display:none;">Market</span>
-                            </span>
-                            <span class="score-value-small">{{ "%.0f"|format(candidate.market_fit * 100) }}%</span>
+                            </div>
+                            <div class="score-breakdown-bar">
+                                <div class="score-breakdown-fill" style="width: {{ candidate.market_fit * 100 }}%;"></div>
+                            </div>
+                            <div class="score-breakdown-value">{{ "%.0f"|format(candidate.market_fit * 100) }}%</div>
                         </div>
-                        <div class="score-row overall">
-                            <span class="score-label-small">
+                        <div class="score-breakdown-item overall-score">
+                            <div class="score-breakdown-label">
                                 <span class="lang-vi">Tổng</span>
                                 <span class="lang-en" style="display:none;">Overall</span>
-                            </span>
-                            <span class="score-value-small overall">{{ "%.0f"|format(candidate.overall_score * 100) }}%</span>
+                            </div>
+                            <div class="score-breakdown-bar">
+                                <div class="score-breakdown-fill" style="width: {{ candidate.overall_score * 100 }}%;"></div>
+                            </div>
+                            <div class="score-breakdown-value">{{ "%.0f"|format(candidate.overall_score * 100) }}%</div>
                         </div>
                     </div>
 
                     {% if candidate.missing_data_flags %}
-                    <div class="missing-data">
-                        <small>
-                            <span class="lang-vi">Dữ liệu thiếu: {{ candidate.missing_data_flags | join(", ") }}</span>
-                            <span class="lang-en" style="display:none;">Missing: {{ candidate.missing_data_flags | join(", ") }}</span>
-                        </small>
+                    <div class="missing-data-badge">
+                        <span class="lang-vi">Thiếu dữ liệu: {{ candidate.missing_data_flags | join(", ") }}</span>
+                        <span class="lang-en" style="display:none;">Missing: {{ candidate.missing_data_flags | join(", ") }}</span>
                     </div>
+                    {% endif %}
+
+                    {% if candidate.rag_enabled and candidate.rag_narrative %}
+                    <details class="rag-details">
+                        <summary class="rag-summary-btn">
+                            <span class="rag-btn-icon">📖</span>
+                            <span>
+                                <span class="lang-vi">Phân tích chi tiết</span>
+                                <span class="lang-en" style="display:none;">Detailed analysis</span>
+                            </span>
+                        </summary>
+                        <div class="rag-content">
+                            {% if candidate.rag_market_context %}
+                            <div class="market-grid">
+                                {% if candidate.rag_market_context.job_count %}
+                                <div class="market-stat-card">
+                                    <div class="market-stat-icon">💼</div>
+                                    <div class="market-stat-value">{{ candidate.rag_market_context.job_count }}</div>
+                                    <div class="market-stat-label">
+                                        <span class="lang-vi">việc làm</span>
+                                        <span class="lang-en" style="display:none;">jobs</span>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if candidate.rag_market_context.salary and candidate.rag_market_context.salary.avg %}
+                                <div class="market-stat-card">
+                                    <div class="market-stat-icon">💰</div>
+                                    <div class="market-stat-value">{{ "{:,.1f}".format(candidate.rag_market_context.salary.avg / 1000000).replace(",", ".") }} tr</div>
+                                    <div class="market-stat-label">
+                                        <span class="lang-vi">lương TB/tháng</span>
+                                        <span class="lang-en" style="display:none;">avg salary/month</span>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if candidate.rag_market_context.salary and candidate.rag_market_context.salary.min %}
+                                <div class="market-stat-card">
+                                    <div class="market-stat-icon">📉</div>
+                                    <div class="market-stat-value">{{ "{:,.0f}".format(candidate.rag_market_context.salary.min / 1000000).replace(",", ".") }} tr</div>
+                                    <div class="market-stat-label">
+                                        <span class="lang-vi">thấp nhất</span>
+                                        <span class="lang-en" style="display:none;">minimum</span>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if candidate.rag_market_context.salary and candidate.rag_market_context.salary.max %}
+                                <div class="market-stat-card">
+                                    <div class="market-stat-icon">📈</div>
+                                    <div class="market-stat-value">{{ "{:,.0f}".format(candidate.rag_market_context.salary.max / 1000000).replace(",", ".") }} tr</div>
+                                    <div class="market-stat-label">
+                                        <span class="lang-vi">cao nhất</span>
+                                        <span class="lang-en" style="display:none;">maximum</span>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            {% if candidate.rag_onet_skills or candidate.rag_market_skills %}
+                            <div class="skills-section">
+                                <h4 class="skills-title">
+                                    <span class="lang-vi">Kỹ năng & công nghệ</span>
+                                    <span class="lang-en" style="display:none;">Skills & technologies</span>
+                                </h4>
+
+                                {% if candidate.rag_onet_skills %}
+                                <div class="skills-group">
+                                    <h5 class="skills-group-title">
+                                        <span class="lang-vi">O*NET</span>
+                                        <span class="lang-en" style="display:none;">O*NET</span>
+                                    </h5>
+                                    <div class="skills-tags">
+                                        {% for skill in candidate.rag_onet_skills %}
+                                        <span class="skill-pill onet-skill">{{ skill }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                {% endif %}
+
+                                {% if candidate.rag_market_skills %}
+                                <div class="skills-group">
+                                    <h5 class="skills-group-title">
+                                        <span class="lang-vi">VietJobs</span>
+                                        <span class="lang-en" style="display:none;">VietJobs</span>
+                                    </h5>
+                                    <div class="skills-tags">
+                                        {% for skill in candidate.rag_market_skills %}
+                                        <span class="skill-pill market-skill">{{ skill }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+
+                            {% if candidate.rag_soft_skills %}
+                            <div class="soft-skills-section">
+                                <h4 class="soft-skills-title">
+                                    <span class="lang-vi">Kỹ năng mềm</span>
+                                    <span class="lang-en" style="display:none;">Soft skills</span>
+                                </h4>
+                                <div class="soft-skills-tags">
+                                    {% for skill in candidate.rag_soft_skills %}
+                                    <span class="skill-pill soft-skill">{{ skill }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            {% if candidate.rag_related_occupations %}
+                            <div class="related-occupations-section">
+                                <h4 class="related-title">
+                                    <span class="lang-vi">Ngành nghề liên quan</span>
+                                    <span class="lang-en" style="display:none;">Related occupations</span>
+                                </h4>
+                                <div class="related-occupations-list">
+                                    {% for related in candidate.rag_related_occupations %}
+                                    <span class="related-occupation-pill {{ related.source | default('vietjobs') }}">
+                                        {{ related.title }}
+                                        <span class="related-count">({{ related.frequency }})</span>
+                                    </span>
+                                    {% endfor %}
+                                </div>
+                                <p class="related-note">
+                                    <span class="source-badge vietjobs-badge">💼 VietJobs</span>
+                                    <span class="source-badge onet-badge">🎯 O*NET Fallback</span>
+                                </p>
+                            </div>
+                            {% endif %}
+                            {% endif %}
+
+                            <div class="narrative-block">
+                                {{ candidate.rag_narrative | safe }}
+                            </div>
+                        </div>
+                    </details>
                     {% endif %}
                 </div>
                 {% endfor %}
@@ -123,46 +309,27 @@
             {% endif %}
         </section>
 
-        {% if draft.roadmap %}
-        <section class="roadmap-section">
-            <h2>
-                <span class="lang-vi">Gợi ý hành động</span>
-                <span class="lang-en" style="display:none;">Suggested Next Steps</span>
-            </h2>
-            <ol class="roadmap-list">
-                {% for step in draft.roadmap %}
-                <li>{{ step }}</li>
-                {% endfor %}
-            </ol>
-        </section>
-        {% endif %}
-
-        <div class="actions">
-            <a href="/assessment" class="btn-back">
+        <div class="actions-bar">
+            <a href="/assessment" class="btn-primary">
                 <span class="lang-vi">Làm lại đánh giá</span>
-                <span class="lang-en" style="display:none;">Retake Assessment</span>
+                <span class="lang-en" style="display:none;">Retake assessment</span>
             </a>
         </div>
 
         <details class="debug-details">
             <summary>
-                <span class="lang-vi">Chi tiết kỹ thuật (debug)</span>
-                <span class="lang-en" style="display:none;">Technical Details (debug)</span>
+                <span class="lang-vi">Chi tiết kỹ thuật</span>
+                <span class="lang-en" style="display:none;">Technical details</span>
             </summary>
             <pre class="debug-json">{{ draft | tojson(indent=2) }}</pre>
-            <h4>
-                <span class="lang-vi">QA Verdict</span>
-                <span class="lang-en" style="display:none;">QA Verdict</span>
-            </h4>
-            <pre class="debug-json">{{ qa | tojson(indent=2) }}</pre>
         </details>
     </main>
 
     <footer class="footer">
         <div class="container">
             <p>
-                <span class="lang-vi">Career DNA Vietnam POC &mdash; Gợi ý nghề nghiệp dựa trên đánh giá tất định.</span>
-                <span class="lang-en" style="display:none;">Career DNA Vietnam POC &mdash; Career recommendations based on deterministic assessment.</span>
+                <span class="lang-vi">Career DNA Vietnam POC — Gợi ý nghề nghiệp dựa trên đánh giá tất định.</span>
+                <span class="lang-en" style="display:none;">Career DNA Vietnam POC — Career recommendations based on deterministic assessment.</span>
             </p>
             <p class="disclaimer">
                 <span class="lang-vi">Đây là gợi ý tham khảo, không phải khẳng định chắc chắn về tương lai.</span>
@@ -185,6 +352,7 @@
             document.documentElement.lang = lang;
             localStorage.setItem('career-dna-lang', lang);
         }
+
         const savedLang = localStorage.getItem('career-dna-lang');
         if (savedLang === 'en') {
             setLanguage('en');

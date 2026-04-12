@@ -13,6 +13,10 @@ htmlcov/
 .DS_Store
 Thumbs.db
 data/external/
+data/generated/*.faiss
+data/generated/*_metadata.json
+data/generated/*_model_config.json
+data/generated/tfidf_*.json
 dist/
 build/
 *.egg-info/
