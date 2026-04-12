@@ -4,51 +4,72 @@ An occupation-first, deterministic career recommendation system enhanced with RA
 
 ## 🎯 What It Does
 
-1. **Assessment**: Users complete RIASEC + Big Five + EQ assessments
-2. **Deterministic Scoring**: Pearson correlation (RIASEC) + Euclidean similarity (Big Five) ranks occupations
-3. **RAG Enhancement**: Semantic retrieval adds explainable narratives, Vietnam market context, and skill recommendations
-4. **Output**: Top-K occupations with scores + "Why this fits you" explanations
+1. **Assessment**: Users complete validated psychometric assessments:
+   - **RIASEC** (30 items) - O*NET Interest Profiler (official instrument)
+   - **Big Five** (20 items) - Mini-IPIP (validated scale)
+   - **EQ** (SJT-style) - Situational Judgment Test
+2. **Deterministic Scoring**: Pearson correlation (RIASEC) + Euclidean similarity (Big Five) ranks 1,016 O*NET occupations
+3. **RAG Enhancement**: Semantic retrieval from 48K Vietnamese jobs + career guidance adds market context, skills, and narratives
+4. **Output**: Top-K occupations with scores, Vietnamese narratives, and market data
 
 ## 📊 Features
 
 ### Core Assessment
-- **RIASEC + Big Five + EQ assessments** with deterministic scoring
-- **Pearson correlation** for RIASEC interest matching
-- **Euclidean similarity** for Big Five work-style fit
+- **Official psychometric instruments**:
+  | Assessment | Instrument | Items | Version |
+  |------------|-----------|-------|---------|
+  | **RIASEC** | O*NET Interest Profiler | 30 | `onet-ip-30-official-v1` |
+  | **Big Five** | Mini-IPIP | 20 | `mini-ipip-20-official-v1` |
+  | **EQ** | SJT-style | Varies | Research-based |
+- **Deterministic scoring**:
+  - Pearson correlation for RIASEC interest matching
+  - Euclidean similarity for Big Five work-style fit (80%) + EQ (20%)
+  - Weighted formula: `interest_fit (60%) + work_fit (20%) + market_fit (20%)`
 - **Generated O*NET artifacts** from raw Excel sources (`data/generated/`):
-  - `occupation_catalog.yaml` — from `Occupation Data.xlsx`
-  - `occupation_interest_profiles.yaml` — from `Interests.xlsx` (OI scale, RIASEC)
-  - `occupation_workstyles_raw.yaml` — from `Work Styles.xlsx` (WI scale)
-  - `occupation_workfit_profiles.yaml` — Big Five derived from work-style mapping
-  - `assessment_riasec_30.yaml` — O*NET Interest Profiler 30-item form
-  - `assessment_big5_20.yaml` — IPIP Mini-IPIP 20-item form
-- **Versioned assessment fixtures** for `RIASEC`, `Big Five`, and `EQ-style SJT` under `data/fixtures/`
-- **Occupation-first ranking** keyed by `onet_soc_code`
-- **Explicit `interest_fit`, `work_fit`, `market_fit`, and version metadata** in the output contract
+  - `occupation_catalog.yaml` — 1,016 occupations from `Occupation Data.xlsx`
+  - `occupation_interest_profiles.yaml` — RIASEC profiles from `Interests.xlsx`
+  - `occupation_workstyles_raw.yaml` — Work styles from `Work Styles.xlsx`
+  - `occupation_workfit_profiles.yaml` — Big Five + EQ derived from work-style mapping
+- **Versioned assessment fixtures** with explicit scoring contracts
 
-### RAG Enhancement Layer (NEW)
-- **Semantic retrieval** using neural embeddings (`AITeamVN/Vietnamese_Embedding`, 1024-dim)
-  - Optimized for Vietnamese + English text matching
-  - 0.818 MRR@10 on Vietnamese retrieval benchmarks
-- **Vietnam market context** from 48K real job postings (VietJobs dataset):
+### RAG Enhancement Layer
+- **Semantic retrieval** using neural embeddings:
+  - **Model**: `AITeamVN/Vietnamese_Embedding` (fine-tuned from BAAI/bge-m3)
+  - **Dimensions**: 1024 | **Quality**: 0.818 MRR@10 on Vietnamese retrieval
+- **Vietnam market context** from 48,092 real job postings (VietJobs dataset):
   - Job demand counts, salary ranges, top locations
-  - Technical + soft skills in demand
-  - Experience requirement distribution
-- **Career guidance** from 1,785 Q&A pairs:
-  - Skills needed, career paths, expert advice
-- **Vietnamese narrative generation** (template-based, deterministic, no LLM costs):
-  - "Tại sao nghề này phù hợp với bạn"
-  - Market context, required skills, career roadmap
-  - Collapsible UI section per occupation
-- **Optional RAG**: Pipeline works with or without indexes present
-- **FAISS-based local retrieval**: No database server needed, just files on disk
+  - Technical skills, soft skills, experience requirements
+- **Career guidance** from 1,785 Q&A pairs with relevance filtering (threshold 0.6)
 
-### UI & CLI
-- **Local FastAPI app** with assessment UI at `http://127.0.0.1:8000`
-- **Minimal assessment UI**: render questions, submit, show top-K occupations with narratives
-- **Rich Vietnamese narratives** with market stats, skills, and career guidance
-- **Language toggle**: Vietnamese / English UI
-- **Resource bootstrap scripts** for fixture and metadata preparation
+### Skills System (3-Tier)
+
+| Tier | Source | Language | Color | Purpose |
+|------|--------|----------|-------|---------|
+| **🟣 O*NET Skills** | Occupation descriptions | English | Purple | Standardized occupational competencies |
+| **🟢 Technical Skills** | VietJobs market demand | VN + EN | Teal | What employers actually require |
+| **🟠 Soft Skills** | VietJobs soft skills | Vietnamese | Amber | Interpersonal competencies |
+
+Skills are deduplicated case-insensitively and displayed in separate UI sections.
+
+### Related Occupations (Dual-Source)
+
+1. **VietJobs job titles** (primary, teal) - Extracted from real Vietnamese job postings
+2. **O*NET RIASEC fallback** (purple, similarity ≥ 0.85) - For occupations with few VietJobs matches
+
+Uses cosine similarity on RIASEC profiles - no vector DB needed.
+
+### Modern UI
+
+- **Loading overlay** with 6 animated phases:
+  1. 📊 Scoring RIASEC + Big Five + EQ
+  2. 🎯 Ranking 1,016 occupations
+  3. 🔍 Searching 48,000+ jobs
+  4. 🛠️ Extracting skills & salary data
+  5. 💡 Retrieving career guidance
+  6. 📝 Generating Vietnamese analysis
+- **Responsive design** - Mobile-friendly with smooth animations
+- **Language toggle** - Vietnamese / English
+- **Rich narratives** - Market stats, skills, career roadmap, expert guidance
 
 ## Generated Artifacts
 
@@ -121,37 +142,26 @@ See `AGENT_HANDOFF_RAG.md` for detailed implementation notes and troubleshooting
 
 ## Quick start
 
+### Option 1: Using `.venv` (Recommended)
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
 
-# Install base dependencies
+# Install dependencies
 pip install -e .[dev]
-
-# Install RAG dependencies (for semantic retrieval + narratives)
 pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install sentence-transformers faiss-cpu
 
-# Generate O*NET artifacts from Excel sources
-python scripts/generate_onet_artifacts.py
-
-# Download RAG datasets (first time only)
+# First-time setup
 python scripts/download_rag_datasets.py
-
-# Build FAISS indexes (first time only, requires GPU or patience)
 python scripts/build_rag_indexes.py
 
-# Run deterministic demo
-career-dna-poc demo
-
-# Start the server (includes UI at http://127.0.0.1:8000)
+# Start server (UI at http://127.0.0.1:8000)
 career-dna-poc serve --reload
-
-# Run tests
-pytest
 ```
 
-### Quick start (without venv, using existing Python 3.12)
+### Option 2: Using Python 3.12 directly (Dependencies pre-installed)
 
 ```cmd
 :: All dependencies already installed in Python 3.12
@@ -164,20 +174,79 @@ python -m career_dna_poc.cli serve --reload
 python -m career_dna_poc.cli demo
 ```
 
-## Useful commands
+### ⚠️ Python Version Note
 
+This project uses **Python 3.12**. If you have multiple Python versions installed:
+- Use `C:\Users\phuct\AppData\Local\Programs\Python\Python312\python.exe` explicitly
+- Avoid Python 3.14 (dependencies installed in 3.12)
+
+## 🧪 Testing
+
+### Unit Tests
 ```bash
-# Score a submission file
-career-dna-poc score data/fixtures/sample_user_responses.json
+pytest
+```
 
-# Get recommendations with full pipeline output
-career-dna-poc recommend data/fixtures/sample_user_responses.json
+### RAG Retrieval Benchmark
+Tests semantic search quality across 10 occupations:
+```bash
+python scripts/benchmark_retrieval.py
+```
 
-# Bootstrap external resource metadata
-career-dna-poc bootstrap-resources --metadata-only
+### O*NET Fallback Threshold Benchmark
+Determines optimal cosine similarity threshold (current: 0.85):
+```bash
+python scripts/benchmark_onet_threshold.py
+```
 
-# Regenerate O*NET artifacts
-python scripts/generate_onet_artifacts.py
+### VietJobs Similarity Threshold Benchmark
+Determines minimum safe similarity threshold (current: 0.25):
+```bash
+python scripts/test_threshold.py
+```
+
+## 💻 Hardware Requirements
+
+| Component | Minimum | Recommended | Current Setup |
+|-----------|---------|-------------|---------------|
+| **GPU** | None (CPU-only OK) | 4GB VRAM | RTX 5060 8GB (CUDA 12.8) |
+| **RAM** | 8GB | 16GB | 32GB |
+| **CPU** | Any modern CPU | i5 or better | i5-14600KF |
+| **Storage** | 500MB free | 2GB free | Plenty |
+
+### Performance Notes
+
+| Operation | CPU Time | GPU Time |
+|-----------|----------|----------|
+| FAISS index build (48K jobs) | ~45-60 min | ~15 min |
+| Single assessment + RAG | ~10-15s | ~3-5s |
+| Model load (first run) | ~19s | ~14s |
+
+## 🔧 Troubleshooting
+
+### PyTorch DLL Loading Error (Windows)
+```bash
+# Reinstall CPU-only PyTorch
+pip uninstall torch -y
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# Or install with CUDA 12.8 for RTX 50-series
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+```
+
+### Missing FAISS Indexes
+```bash
+# Check if indexes exist
+dir data\generated\*.faiss
+
+# If missing, build them
+python scripts/build_rag_indexes.py
+```
+
+### Module Not Found Errors
+```bash
+# Ensure you're using Python 3.12 with dependencies
+C:\Users\phuct\AppData\Local\Programs\Python\Python312\python.exe -c "import torch; print('OK')"
 ```
 
 ## Architecture Contracts
